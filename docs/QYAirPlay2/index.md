@@ -1,10 +1,8 @@
 # QYAirPlay2 Android SDK <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;">
 
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.qytech/qyairplay2.svg)](https://central.sonatype.com/artifact/io.github.qytech/qyairplay2)
-
 QYAirPlay2 为 Android 设备提供局域网 AirPlay 音频接收与播放、歌曲信息与封面，以及对手机的播放控制。接入入口为 `com.qytech.airplay.QYAirPlay2`。
 
-> 当前版本：`0.1.3`（2026-11-10）。版本变化见[更新日志](CHANGELOG.md)。
+> 当前版本为 `0.1.4`，发布于 2026-12-01。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.4/qyairplay2-0.1.4.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.4/qyairplay2-0.1.4.aar.sha256)
 
 ## 1. 环境与依赖
 
@@ -13,9 +11,19 @@ QYAirPlay2 为 Android 设备提供局域网 AirPlay 音频接收与播放、歌
 - 默认接收端口为 `7000`；启用前确认端口未被其他服务占用。
 - 设备须完成下方 UDP 319/320 配置；安装 AAR 或 APK 不会修改低端口权限。
 
+在项目 `settings.gradle.kts` 的 `dependencyResolutionManagement.repositories` 中添加 QYTech GitHub Pages Maven 仓库。保留 `google()` 和 `mavenCentral()` 以解析传递依赖。
+
+```kotlin
+maven("https://qytech.github.io/maven-releases/") {
+    content { includeModule("io.github.qytech", "qyairplay2") }
+}
+```
+
+在使用 SDK 的模块的 `build.gradle.kts` 中添加依赖。
+
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:qyairplay2:0.1.3")
+    implementation("io.github.qytech:qyairplay2:0.1.4")
 }
 ```
 
@@ -249,11 +257,12 @@ QYAirPlay2.stop()
 
 ## 6. 升级与使用说明
 
+- 从 `0.1.3` 升级时，添加上述仓库并更新依赖版本即可，现有启动和输出交接接口可继续使用。本版改进短时丢包和缓冲耗尽后的播放恢复。
 - `0.1.3` 新增 `disconnect(complete: (Boolean) -> Unit)`，等待会话和 `AudioTrack` 输出释放后再继续切换其他音源；原有 `disconnect()` 与 `start()` 用法不变。
 - `0.1.1` 改善首次播放、切歌、重连及播放恢复；网络抖动时可能短暂停顿并恢复，实际响应取决于发送端、网络与设备。
 - 从 `0.0.1-snapshot` 升级后，重新编译所有依赖 SDK 的模块。现有 `QYAirPlay2` 常用方法和双参数音量回调可继续使用。
 - 多台手机使用同一设备时，后发起播放的手机会接管当前播放；仅浏览设备不会中断音乐。
 - 关闭功能时停止接收端并移除监听，宿主自行创建的协程也应按其生命周期取消。
-- [下载 API 文档（javadoc.jar）](https://repo.maven.apache.org/maven2/io/github/qytech/qyairplay2/0.1.3/qyairplay2-0.1.3-javadoc.jar)。解压后打开 `index.html` 查看公开 API、参数和状态说明；版本变化见[更新日志](CHANGELOG.md)。
+- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.4/qyairplay2-0.1.4-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.4/qyairplay2-0.1.4-sources.jar)
 
 返回[文档首页](../../README.md)。
