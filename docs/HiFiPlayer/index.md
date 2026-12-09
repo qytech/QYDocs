@@ -1,6 +1,6 @@
 # HiFiPlayer SDK 接入
 
-AudioPlayer、NetworkStorage、QYAirPlay2、QYMultiroom、Roon 和 ScreenMirror 的下列版本已发布到 QYTech 的公开 Maven 仓库，Gradle 可以匿名下载。[发布仓库](https://github.com/qytech/maven-releases)
+NetworkStorage、QYAirPlay2、QYMultiroom 和 ScreenMirror 的当前版本由 QYTech Pages 提供。AudioPlayer、Roon、Qobuz Connect 等 SDK 的当前版本由 Maven Central 提供。[发布仓库](https://github.com/qytech/maven-releases)
 
 ## 配置 Gradle
 
@@ -9,11 +9,9 @@ AudioPlayer、NetworkStorage、QYAirPlay2、QYMultiroom、Roon 和 ScreenMirror 
 ```kotlin
 maven("https://qytech.github.io/maven-releases/") {
     content {
-        includeModule("io.github.qytech", "audioplayer")
         includeModule("io.github.qytech", "networkstorage")
         includeModule("io.github.qytech", "qyairplay2")
         includeModule("io.github.qytech", "qymultiroom")
-        includeModule("io.github.qytech", "roon")
         includeModule("io.github.qytech", "screenmirror")
     }
 }
@@ -24,11 +22,9 @@ maven("https://qytech.github.io/maven-releases/") {
 <!-- qydocs:dependencies -->
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:audioplayer:1.2.12")
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.4")
-    implementation("io.github.qytech:qymultiroom:0.0.6")
-    implementation("io.github.qytech:roon:0.1.9")
+    implementation("io.github.qytech:qymultiroom:0.0.7")
     implementation("io.github.qytech:screenmirror:0.1.2")
 }
 ```
@@ -38,15 +34,17 @@ dependencies {
 | SDK | Maven Central 坐标 |
 | --- | --- |
 | [Airplay](https://qytech.github.io/QYDocs/docs/Airplay/) | `io.github.qytech:airplay:0.0.10` |
+| [AudioPlayer](https://qytech.github.io/QYDocs/docs/AudioPlayer/) | `io.github.qytech:audioplayer:1.2.13` |
 | [AudioProbe](https://qytech.github.io/QYDocs/docs/AudioProbe/) | `io.github.qytech:qyaudioprobe:0.1.0` |
 | [Cdrom](https://qytech.github.io/QYDocs/docs/Cdrom/) | `io.github.qytech:cdrom:0.2.11` |
 | [DLNA](https://qytech.github.io/QYDocs/docs/DLNA/) | `io.github.qytech:dlna:0.2.10` |
 | [MediaScanner](https://qytech.github.io/QYDocs/docs/MediaScanner/) | `io.github.qytech:qymediascanner:0.1.1` |
 | [QYCdrom](https://qytech.github.io/QYDocs/docs/QYCdrom/) | `io.github.qytech:qycdrom:0.0.3` |
-| [QYDlna](https://qytech.github.io/QYDocs/docs/QYDlna/) | `io.github.qytech:qydlna:0.1.1` |
+| [QYDlna](https://qytech.github.io/QYDocs/docs/QYDlna/) | `io.github.qytech:qydlna:0.1.2` |
 | [QYMusicIndex](https://qytech.github.io/QYDocs/docs/QYMusicIndex/) | `io.github.qytech:qymusicindex:0.0.1-snapshot` |
 | [QYSpectrum](https://qytech.github.io/QYDocs/docs/QYSpectrum/) | `io.github.qytech:qyspectrum:0.0.1-snapshot` |
-| [Qobuz](https://qytech.github.io/QYDocs/docs/Qobuz/) | `io.github.qytech:qobuz-connect:0.0.4` |
+| [Qobuz](https://qytech.github.io/QYDocs/docs/Qobuz/) | `io.github.qytech:qobuz-connect:0.0.5` |
+| [Roon](https://qytech.github.io/QYDocs/docs/Roon/) | `io.github.qytech:roon:0.1.10` |
 | [SerialPort](https://qytech.github.io/QYDocs/docs/SerialPort/) | `io.github.qytech:serialport:0.0.5` |
 | [Spectrum](https://qytech.github.io/QYDocs/docs/Spectrum/) | `io.github.qytech:spectrum:0.2.3` |
 <!-- /qydocs:dependencies -->

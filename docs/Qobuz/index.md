@@ -6,6 +6,11 @@
 
 ## 更新日志
 
+### v0.0.5（2026-12-08）
+
+- 启动会话时可传入 `initialVolume`（0–100）和 `initialMuted`。设备自行控制音量时，可用 `softwareVolumeEnabled = false` 关闭 SDK 的软件增益。
+- 改进播放会话释放，校验连接凭据有效期的数值范围。
+
 ### v0.0.4（2026-10-20）
 
 - 将音频输出依赖升级至 Oboe 1.11，与 AudioPlayer `1.2.7`、Cdrom `0.2.9` 配套使用。
@@ -40,18 +45,18 @@ SDK 核心类为 `QobuzConnectManager`，负责：
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("io.github.qytech:qobuz-connect:0.0.4")
+    implementation("io.github.qytech:qobuz-connect:0.0.5")
 }
 ```
 
 ```groovy
 // build.gradle (Groovy)
 dependencies {
-    implementation 'io.github.qytech:qobuz-connect:0.0.4'
+    implementation 'io.github.qytech:qobuz-connect:0.0.5'
 }
 ```
 
-Qobuz Connect `0.0.4` 使用 Oboe 1.11，与 AudioPlayer `1.2.12`（[QYTech Maven 仓库配置](../HiFiPlayer/index.md)）、Cdrom `0.2.11`（`0.2.9`–`0.2.11`）配套使用。不要将基于 Oboe 1.10 的 Qobuz Connect `0.0.3` 或 Cdrom `0.2.8` 与上述版本混用。
+Qobuz Connect `0.0.5` 使用 Oboe 1.11，与 AudioPlayer `1.2.13`、Cdrom `0.2.11`（`0.2.9`–`0.2.11`）配套使用。不要将基于 Oboe 1.10 的 Qobuz Connect `0.0.3` 或 Cdrom `0.2.8` 与上述版本混用。
 
 ---
 
@@ -95,6 +100,8 @@ qobuzManager.startConnect(
     )
 )
 ```
+
+默认音量为 100，静音关闭，软件音量控制开启。使用硬件音量时，先注册监听器，再把设备当前音量和静音状态传给 `startConnect`。具体示例见[硬件音量接入](README.md#硬件音量接入)。
 
 ### 注册状态监听器
 
@@ -144,7 +151,7 @@ SDK 通过 `onPlaybackStateChanged(state: QbzPlaybackState)` 回调当前播放�
 
 ### TrackInfo
 
-`onTrackInfoChanged(trackInfo: TrackInfo)` 回调包含当前曲目的元数据信息（如标题、艺术家、专辑封面 URL 等），具体字段请参考 `com.qytech.qobuz.model.TrackInfo` 类定义。
+`onTrackInfoChanged(trackInfo: TrackInfo)` 回调包含当前曲目的元数据信息（如标题、艺术家、专辑封面 URL 等），具体字段请参考 `com.qytech.qobuzconnect.model.TrackInfo` 类定义。
 
 ---
 

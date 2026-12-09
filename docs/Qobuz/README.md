@@ -8,7 +8,7 @@
 
 - `groupId`: `io.github.qytech`
 - `artifactId`: `qobuz-connect`
-- `version`: `0.0.4`
+- `version`: `0.0.5`
 
 ## 接入前提
 
@@ -21,7 +21,7 @@
 - `model`
 - `serialNumber`
 
-`qobuz-connect:0.0.4` 的 AAR 接入条件如下。
+`qobuz-connect:0.0.5` 的 AAR 接入条件如下。
 
 - `minSdk 29`
 - 宿主使用 `compileSdk 37` 或更高版本
@@ -33,7 +33,7 @@
 接入依赖：
 
 ```kotlin
-implementation("io.github.qytech:qobuz-connect:0.0.4")
+implementation("io.github.qytech:qobuz-connect:0.0.5")
 ```
 
 ## 必要权限
@@ -110,6 +110,27 @@ qobuzManager.startConnect(
 )
 ```
 
+### 硬件音量接入
+
+对于由设备控制增益的宿主，在注册监听器之后使用当前硬件状态启动会话：
+
+```kotlin
+fun startWithHardwareVolume(
+    manager: QobuzConnectManager,
+    config: QobuzConnectManager.Config,
+    volumePercent: Int,
+    muted: Boolean,
+) {
+    manager.startConnect(config.copy(
+        initialVolume = volumePercent.coerceIn(0, 100),
+        initialMuted = muted,
+        softwareVolumeEnabled = false,
+    ))
+}
+```
+
+在 `onVolumeChanged` 和 `onMuteStateChanged` 中更新设备。设备本地调节后，用 `setVolume` 或 `setMute` 同步结果，避免把刚收到的相同值再次回传。沿用软件音量的宿主可以保留默认配置。
+
 ### 4. 页面销毁时释放资源
 
 ```kotlin
@@ -138,7 +159,7 @@ qobuzManager.setMute(muted)
 参数说明：
 
 - `seekTo(positionMs)`: 单位毫秒
-- `setVolume(volume)`: 传入整型音量值
+- `setVolume(volume)`: 传入 0–100 的整型音量值
 - `setMute(muted)`: `true` 为静音，`false` 为取消静音
 
 ## 状态模型

@@ -1,21 +1,19 @@
 # Roon Android SDK
 
-[QYTech Maven 发布仓库](https://github.com/qytech/maven-releases)
+[Maven Central](https://central.sonatype.com/artifact/io.github.qytech/roon)
 
-当前版本为 `0.1.9`。本版改进内置 PCM 输出在 Roon 分组播放时的起播同步。
+当前版本为 `0.1.10`。宿主可调用 `RoonServiceManager.updateOutputConfig(config)`，通过 `RoonOutputConfig` 设置 PCM 缓冲时长、Native DSD 预填充和输出相位偏移。
 
 ## 依赖与运行环境
 
 ```kotlin
 // settings.gradle.kts 的 dependencyResolutionManagement.repositories 中
-maven("https://qytech.github.io/maven-releases/") {
-    content { includeModule("io.github.qytech", "roon") }
-}
+mavenCentral()
 ```
 
 ```kotlin
 // 模块 build.gradle.kts 的 dependencies 中
-implementation("io.github.qytech:roon:0.1.9")
+implementation("io.github.qytech:roon:0.1.10")
 ```
 
 - Android API 29+，仅提供 `arm64-v8a`；宿主需包含 SDK 的 Native 库。
@@ -107,7 +105,9 @@ RoonServiceManager.init(
 
 ## 验证范围与已知限制
 
-集成时请核对最终 APK 实际使用的 SDK 版本。0.1.9 通过 QYTech Maven 仓库分发。[0.1.9 POM](https://qytech.github.io/maven-releases/io/github/qytech/roon/0.1.9/roon-0.1.9.pom)
+集成时请核对最终 APK 实际使用的 SDK 版本。当前版本通过 Maven Central 分发。[0.1.10 POM](https://repo.maven.apache.org/maven2/io/github/qytech/roon/0.1.10/roon-0.1.10.pom)
+
+历史版本 0.1.9 通过 QYTech Maven 仓库分发。[0.1.9 POM](https://qytech.github.io/maven-releases/io/github/qytech/roon/0.1.9/roon-0.1.9.pom)
 
 已公开的 [0.1.5 验证范围与已知限制](https://github.com/qytech/QYDocs/blob/dee9adf433b37300663f58d8d6f28dbb0df597dc/docs/Roon/index.md#验证范围与已知限制) 可供查阅。
 
@@ -117,6 +117,11 @@ RoonServiceManager.init(
 - 同一宿主集成多个包含 `libuv.so` 的协议 SDK 时，需以最终 APK 中实际加载的库验证发现、时钟同步及网络切换后的重新播放。
 
 ## 更新日志
+
+### v0.1.10（2026-12-03）
+
+- 通过 `RoonOutputConfig` 配置 PCM 缓冲时长（毫秒）和按采样格式、采样率匹配的相位偏移（纳秒）。Native DSD 预填充默认关闭。
+- 使用原生时钟快照计算输出位置，并按会话和播放状态管理 Wi-Fi 锁与唤醒锁。
 
 ### v0.1.9（2026-11-23）
 

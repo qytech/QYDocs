@@ -2,6 +2,11 @@
 
 本文档记录 Qobuz Connect（`io.github.qytech:qobuz-connect`）的版本与改动信息。
 
+## v0.0.5（2026-12-08）
+
+- 启动会话时可传入 `initialVolume`（0–100）和 `initialMuted`。设备自行控制音量时，可用 `softwareVolumeEnabled = false` 关闭 SDK 的软件增益。
+- 改进播放会话释放，校验连接凭据有效期的数值范围。
+
 ## v0.0.4（2026-10-20）
 
 - 将音频输出依赖升级至 Oboe 1.11，与 AudioPlayer `1.2.7`、Cdrom `0.2.9` 配套使用。

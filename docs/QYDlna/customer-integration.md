@@ -1,6 +1,6 @@
 # QYDlna 客户接入与验收
 
-本文档面向把 QYDlna 集成到 Android 宿主的客户，适用于 `0.1.1`（兼容 `0.1.0` 接入方式）。版本变化见[更新日志](CHANGELOG.md)。
+本文档面向把 QYDlna 集成到 Android 宿主的客户，适用于 `0.1.2`。版本变化见[更新日志](CHANGELOG.md)。
 
 ## 1. 接入前检查
 
@@ -55,6 +55,8 @@ if (!QYDLNA.start(context, config)) {
 1. 保存 `QYDLNA.libraryInfo`、端口、`QYDLNA.state`、发送端型号和时间。
 2. 调用对应的 `stop*`，确认旧接收端仍可用。
 3. 切回旧接收端，保留同一时间窗口的宿主和发送端日志。
+
+接入 OpenHome 播放列表时，使用状态快照中的曲目 ID 选曲。控制端增删或重排队列后，刷新列表并以 `openHomeCurrentId` 标出当前项。
 
 ## 5. 真实设备验收
 

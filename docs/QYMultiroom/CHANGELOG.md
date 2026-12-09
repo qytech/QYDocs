@@ -2,6 +2,11 @@
 
 本文档记录 `io.github.qytech:qymultiroom` 各版本的变更内容。
 
+## v0.0.7（2026-12-04）
+
+- 在共享音源、设备及分组的播放信息中传递专辑名和封面 URL。
+- 修复主机抢占共享时的输出路由恢复，并减少弱网短时缺音触发的重复重连。
+
 ## v0.0.6 - 2026-11-25
 
 - 修复系统预装应用（`FLAG_SYSTEM` 且未覆盖更新）启动多房间接收子进程时找不到 ICU 库的问题：检测到 `ANDROID_I18N_ROOT/lib64/libandroidicu.so` 时自动补充 `LD_LIBRARY_PATH`。

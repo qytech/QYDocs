@@ -4,13 +4,13 @@ Android 高保真音频播放组件，支持 DSD、MQA、SACD、CUE 分轨、网
 
 ## 依赖
 
-先按 [HiFiPlayer SDK 接入](../HiFiPlayer/index.md) 添加 QYTech Maven 仓库。
+在项目仓库中启用 `mavenCentral()`，然后在应用模块添加依赖。
 
 ```kotlin
-implementation("io.github.qytech:audioplayer:1.2.12")
+implementation("io.github.qytech:audioplayer:1.2.13")
 ```
 
-AudioPlayer `1.2.12` 使用 Oboe 1.11。同一应用集成 Cdrom 或 Qobuz Connect 时，请配套使用 Cdrom `0.2.11`（`0.2.9`–`0.2.11` 均基于 Oboe 1.11）、Qobuz Connect `0.0.4`；不要与基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3` 混用。
+AudioPlayer `1.2.13` 使用 Oboe 1.11。同一应用集成 Cdrom 或 Qobuz Connect 时，请配套使用 Cdrom `0.2.11`（`0.2.9`–`0.2.11` 均基于 Oboe 1.11）、Qobuz Connect `0.0.5`；不要与基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3` 混用。
 
 ## 功能特性
 
@@ -84,6 +84,11 @@ audioPlayer.forceRelease()
 ---
 
 ## 更新日志
+
+### v1.2.13（2026-12-03）
+
+- 暂停时保持 AudioTrack 或 Oboe 输出流打开，恢复播放时复用已有输出流。
+- 检查 DoP 输出流的实际采样率。设备不能提供当前曲目所需的 DoP 载波时，对该曲目回退到 DSD 转 PCM。
 
 ### v1.2.12（2026-11-21）
 
