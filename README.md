@@ -8,9 +8,9 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 
 | 模块 | 说明 | 最后更新 |
 |------|------|------|
-| [HiFiPlayer SDK 接入](docs/HiFiPlayer/) | 公开 Maven 仓库配置及播放、网络存储、AirPlay 2、多房间、Roon、投屏 SDK 坐标 | 2026-12-09 |
+| [HiFiPlayer SDK 接入](docs/HiFiPlayer/) | 18 个公开 SDK 的 Maven Central 与 QYTech Pages 坐标及仓库配置 | 2026-12-09 |
 | [AudioPlayer](docs/AudioPlayer/) | 音频播放、USB Native DSD64、HDMI ARC 输入与多声道透传 | 2026-12-09 |
-| <a href="docs/QYDlna/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qydlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [QYDlna](docs/QYDlna/) · [Changelog](docs/QYDlna/CHANGELOG.md) | Android 局域网 DLNA/UPnP 接收，支持 DMR、DMS、QPlay 及宿主播放前输出交接 | 2026-12-09 |
+| <a href="docs/QYDlna/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qydlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [QYDlna](docs/QYDlna/) · [Changelog](docs/QYDlna/CHANGELOG.md) | Android 局域网 DLNA/UPnP 接收，支持 DMR、DMS、QPlay、OpenHome 队列及播放前输出交接 | 2026-12-09 |
 | <a href="docs/DLNA/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/dlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> [DLNA/QPlay（Deprecated）](docs/DLNA/) | 旧版 DLNA/QPlay 媒体渲染器（0.2.10 移除 `core` 依赖，新项目请使用 QYDlna） | 2026-11-21 |
 | <a href="docs/Airplay/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/airplay.svg" alt="Maven Central" style="vertical-align: middle;"></a> [AirPlay（Deprecated）](docs/Airplay/) | 旧版 AirPlay 接收与会话接入，新项目推荐使用 QYAirPlay2 | 2026-09-30 |
 | <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [QYAirPlay2](docs/QYAirPlay2/) · [Changelog](docs/QYAirPlay2/CHANGELOG.md) | AirPlay 音频接收与播放，支持多手机播放接管、歌曲信息与封面、硬件音量及输出释放回调 | 2026-12-01 |
@@ -19,7 +19,7 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 | <a href="docs/Cdrom/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/cdrom.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Cdrom](docs/Cdrom/) · [Changelog](docs/Cdrom/CHANGELOG.md) | USB 光驱控制库（C++/Oboe），支持 CD 播放、DTS 能力协商与有界恢复、原子抓轨及硬件控制 | 2026-12-09 |
 | <a href="docs/QYCdrom/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qycdrom.svg" alt="Maven Central" style="vertical-align: middle;"></a> [QYCdrom](docs/QYCdrom/) · [Changelog](docs/QYCdrom/CHANGELOG.md) | 基于 Rust 与系统租约的 CD-ROM 驱动与播放 SDK（不依赖 Oboe），支持 DTS 透传回退与原子抓轨 | 2026-11-11 |
 | [NetworkStorage](docs/NetworkStorage/) | SMB/NFS 发现、连接、卸载协调和普通 Android 应用的用户态后端 | 2026-11-21 |
-| <a href="docs/Qobuz/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qobuz-connect.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Qobuz](docs/Qobuz/) · [Changelog](docs/Qobuz/CHANGELOG.md) | Qobuz Connect Android SDK | 2026-12-09 |
+| <a href="docs/Qobuz/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qobuz-connect.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Qobuz](docs/Qobuz/) · [Changelog](docs/Qobuz/CHANGELOG.md) | Qobuz Connect 设备发现、播放控制与硬件音量同步 | 2026-12-09 |
 | [Roon](docs/Roon/) | Roon RAAT 协议支持，提供 PCM/DSD 输出、MQA 核心解码、音源交接与双网恢复 | 2026-12-09 |
 | [QYMultiroom](docs/QYMultiroom/) · [Changelog](docs/QYMultiroom/CHANGELOG.md) | 局域网多房间共享与同步收听 SDK，通过 `MultiRoomFactory` 提供设备、控制和音源入口 | 2026-12-09 |
 | [ScreenMirror](docs/ScreenMirror/) · [Changelog](docs/ScreenMirror/CHANGELOG.md) | 设备端投屏、客户端宽高比和触摸注入 | 2026-11-23 |
@@ -85,7 +85,7 @@ Android 高保真音频播放组件，支持 DSD、MQA、SACD、CUE 分轨、网
 - ✅ USB / DOP / D2P 硬件输出
 - 已适配设备与固件上的 HDMI ARC 输入播放，使用无参入口 `HdmiArcPlayer()`；与用户选择的 HDMI 输出互斥
 - 支持 Dolby（AC3、E-AC3、TrueHD）与 DTS-HD HDMI 透传输出
-- 音频播放、USB Native DSD64、HDMI ARC 输入与多声道透传。
+- 当前版本 `1.2.13` 在暂停时保留输出流；DoP 载波不可用时按曲目回退到 DSD 转 PCM。
 
 [依赖版本与用法](docs/AudioPlayer/)
 
@@ -122,7 +122,7 @@ Android 局域网 DLNA/UPnP 接收 SDK，提供 MediaRenderer（DMR）播放控�
 - ✅ QPlay、设备描述和状态回调
 - ✅ 前台服务模式，支持长时间后台运行
 - ✅ Android API 29+，当前仅提供 `arm64-v8a`
-- 当前版本 `0.1.2`。详见[接入说明](docs/QYDlna/)。
+- 当前版本 `0.1.2` 支持按 OpenHome 队列项 ID 选曲，并同步实际播放进度与音频格式。详见[接入说明](docs/QYDlna/)。
 
 ```kotlin
 implementation("io.github.qytech:qydlna:0.1.2")
@@ -248,19 +248,19 @@ Qobuz Connect Android SDK，基于 Oboe 的音频输出、设备发现与播放�
 - ✅ 基于 Oboe 的音频输出
 - ✅ 设备发现与控制
 - ✅ minSdk 29，仅支持 arm64-v8a
-- 当前版本 `0.0.5`。详见[接入说明](docs/Qobuz/)。
+- 当前版本 `0.0.5` 支持启动时传入设备音量和静音状态，硬件音量模式可关闭软件增益。详见[接入说明](docs/Qobuz/)。
 
 ```kotlin
 implementation("io.github.qytech:qobuz-connect:0.0.5")
 ```
 
-同一应用集成多个音频组件时，推荐配套使用基于 Oboe 1.11 的 [AudioPlayer](docs/AudioPlayer/)、Cdrom `0.2.11`（`0.2.9`–`0.2.11`）、Qobuz Connect `0.0.4`。不要混用基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3`。
+同一应用可配套使用基于 Oboe 1.11 的 [AudioPlayer](docs/AudioPlayer/) `1.2.13`、Cdrom `0.2.11` 和 Qobuz Connect `0.0.5`。不要混用基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3`。
 
 ---
 
 ### Roon
 
-[QYTech Maven 发布仓库](https://github.com/qytech/maven-releases)
+[Maven Central](https://central.sonatype.com/artifact/io.github.qytech/roon)
 
 Roon Raat 协议支持，提供 PCM/DSD 音频串流、MQA 核心解码、动态信号路径与双向音量同步。
 
@@ -271,7 +271,7 @@ Roon Raat 协议支持，提供 PCM/DSD 音频串流、MQA 核心解码、动态
 - ✅ 双向硬件音量联动与静音控制
 - ✅ 封面与多语言元数据实时同步
 - ✅ 网络恢复后的服务重连；恢复播放需由 Roon 端明确发起
-- 当前版本 `0.1.10`。详见[接入说明](docs/Roon/)。
+- 当前版本 `0.1.10` 支持配置 PCM 缓冲时长、Native DSD 预填充和输出相位偏移。详见[接入说明](docs/Roon/)。
 
 ```kotlin
 implementation("io.github.qytech:roon:0.1.10")
@@ -285,7 +285,7 @@ implementation("io.github.qytech:roon:0.1.10")
 
 Android 多房间音频 SDK（API 29+，`arm64-v8a`）。宿主通过 `MultiRoomFactory` 创建运行时，使用设备、控制和音源三个公开入口。
 
-- 当前版本 `0.0.7`。详见[接入说明](docs/QYMultiroom/)。
+- 当前版本 `0.0.7` 同步专辑名与封面 URL，并修复主机切换时的输出路由恢复。详见[接入说明](docs/QYMultiroom/)。
 
 ```kotlin
 implementation("io.github.qytech:qymultiroom:0.0.7")
