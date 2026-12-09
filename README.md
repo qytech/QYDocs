@@ -59,7 +59,7 @@ dependencies {
 | [DLNA](https://qytech.github.io/QYDocs/docs/DLNA/) | `io.github.qytech:dlna:0.2.10` |
 | [MediaScanner](https://qytech.github.io/QYDocs/docs/MediaScanner/) | `io.github.qytech:qymediascanner:0.1.1` |
 | [QYCdrom](https://qytech.github.io/QYDocs/docs/QYCdrom/) | `io.github.qytech:qycdrom:0.0.3` |
-| [QYDlna](https://qytech.github.io/QYDocs/docs/QYDlna/) | `io.github.qytech:qydlna:0.1.2` |
+| [QYDlna](https://qytech.github.io/QYDocs/docs/QYDlna/) | `io.github.qytech:qydlna:0.1.3` |
 | [QYMusicIndex](https://qytech.github.io/QYDocs/docs/QYMusicIndex/) | `io.github.qytech:qymusicindex:0.0.1-snapshot` |
 | [QYSpectrum](https://qytech.github.io/QYDocs/docs/QYSpectrum/) | `io.github.qytech:qyspectrum:0.0.1-snapshot` |
 | [Qobuz](https://qytech.github.io/QYDocs/docs/Qobuz/) | `io.github.qytech:qobuz-connect:0.0.5` |
@@ -122,10 +122,10 @@ Android 局域网 DLNA/UPnP 接收 SDK，提供 MediaRenderer（DMR）播放控�
 - ✅ QPlay、设备描述和状态回调
 - ✅ 前台服务模式，支持长时间后台运行
 - ✅ Android API 29+，当前仅提供 `arm64-v8a`
-- 当前版本 `0.1.2` 支持按 OpenHome 队列项 ID 选曲，并同步实际播放进度与音频格式。详见[接入说明](docs/QYDlna/)。
+- 当前版本 `0.1.3`。详见[接入说明](docs/QYDlna/)。
 
 ```kotlin
-implementation("io.github.qytech:qydlna:0.1.2")
+implementation("io.github.qytech:qydlna:0.1.3")
 ```
 
 ---

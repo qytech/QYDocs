@@ -6,7 +6,7 @@
 
 QYDlna 为 Android 提供局域网 DLNA/UPnP 接收能力：MediaRenderer（DMR）用于接收播放控制，MediaServer（DMS）用于浏览宿主提供的本地音乐目录。客户只需要使用 `com.qytech.dlna.QYDLNA`。
 
-> 当前版本：`0.1.2`。支持 OpenHome 播放列表、按队列项 ID 选曲，以及向控制端同步实际播放进度与音频格式，详见[更新日志](CHANGELOG.md)。
+> 当前版本：`0.1.3`。DMS 支持为明确选择的 SMB 目录保留授权代次，使同一授权下的媒体 URI 可跨重启复用。没有安全映射的旧缓存 URI 不会迁移，须从当前媒体库重新浏览并入队。详见[更新日志](CHANGELOG.md)。
 
 ## 1. 环境与依赖
 
@@ -21,7 +21,7 @@ QYDlna 为 Android 提供局域网 DLNA/UPnP 接收能力：MediaRenderer（DMR�
 
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:qydlna:0.1.2")
+    implementation("io.github.qytech:qydlna:0.1.3")
 }
 ```
 

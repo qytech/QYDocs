@@ -1,6 +1,8 @@
 # QYDlna 客户接入与验收
 
-本文档面向把 QYDlna 集成到 Android 宿主的客户，适用于 `0.1.2`。版本变化见[更新日志](CHANGELOG.md)。
+本文档面向把 QYDlna 集成到 Android 宿主的客户，适用于 `0.1.3`。版本变化见[更新日志](CHANGELOG.md)。
+
+对明确授权的 SMB 目录，宿主须先持久化随机 UUIDv4 代次，再将 `DlnaSmbGrant(id, source, relativePath)` 传入 `DlnaSharedFolder`。`source` 是已核实的 `//主机/导出`，`relativePath` 是该导出内的完整子路径（导出根为空串）。保留选择时复用代次；撤销后重新选择时生成新代次。不要用旧 URL、文件名或挂载槽位恢复授权。升级前没有安全映射的缓存 URI 需从当前媒体库重新浏览并入队。
 
 ## 1. 接入前检查
 
