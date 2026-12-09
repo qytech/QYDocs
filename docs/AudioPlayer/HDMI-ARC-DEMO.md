@@ -17,7 +17,7 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:audioplayer:1.2.13")
+    implementation("io.github.qytech:audioplayer:1.2.14")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.0")
 }

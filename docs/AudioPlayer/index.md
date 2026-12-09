@@ -4,13 +4,21 @@ Android 高保真音频播放组件，支持 DSD、MQA、SACD、CUE 分轨、网
 
 ## 依赖
 
-在项目仓库中启用 `mavenCentral()`，然后在应用模块添加依赖。
+`1.2.14` 从 [QYTech Maven Pages](https://github.com/qytech/maven-releases) 获取，对应[源码标签 v1.2.14](https://github.com/qytech/service-audioplayer/tree/v1.2.14)。在 `settings.gradle.kts` 的 `dependencyResolutionManagement.repositories` 中添加以下仓库，保留 `google()` 和 `mavenCentral()` 解析传递依赖：
 
 ```kotlin
-implementation("io.github.qytech:audioplayer:1.2.13")
+maven("https://qytech.github.io/maven-releases/") {
+    content { includeModule("io.github.qytech", "audioplayer") }
+}
 ```
 
-AudioPlayer `1.2.13` 使用 Oboe 1.11。同一应用集成 Cdrom 或 Qobuz Connect 时，请配套使用 Cdrom `0.2.11`（`0.2.9`–`0.2.11` 均基于 Oboe 1.11）、Qobuz Connect `0.0.5`；不要与基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3` 混用。
+在应用模块添加依赖：
+
+```kotlin
+implementation("io.github.qytech:audioplayer:1.2.14")
+```
+
+AudioPlayer `1.2.14` 与 `1.2.13` 均使用 Oboe 1.11。同一应用集成 Cdrom 或 Qobuz Connect 时，请配套使用 Cdrom `0.2.11`（`0.2.9`–`0.2.11` 均基于 Oboe 1.11）、Qobuz Connect `0.0.5`；不要与基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3` 混用。
 
 ## 功能特性
 
@@ -84,6 +92,10 @@ audioPlayer.forceRelease()
 ---
 
 ## 更新日志
+
+### v1.2.14（2026-12-09）
+
+- 修复可定位 DSF 文件从非首个 CUE 曲目起播时可能跳过开头音频或定位错误的问题。定位按声道块计算，不将内嵌封面大小计入音频码率。播放接口不变。
 
 ### v1.2.13（2026-12-03）
 

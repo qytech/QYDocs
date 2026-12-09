@@ -20,6 +20,9 @@
 ```kotlin
 dependencyResolutionManagement {
     repositories {
+        maven("https://qytech.github.io/maven-releases/") {
+            content { includeModule("io.github.qytech", "audioplayer") }
+        }
         google()
         mavenCentral()
     }
@@ -30,7 +33,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:audioplayer:1.2.13")
+    implementation("io.github.qytech:audioplayer:1.2.14")
 }
 ```
 

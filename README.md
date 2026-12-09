@@ -41,6 +41,7 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 <!-- qydocs:dependencies -->
 ```kotlin
 dependencies {
+    implementation("io.github.qytech:audioplayer:1.2.14")
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.4")
     implementation("io.github.qytech:qymultiroom:0.0.7")
@@ -53,7 +54,6 @@ dependencies {
 | SDK | Maven Central 坐标 |
 | --- | --- |
 | [Airplay](https://qytech.github.io/QYDocs/docs/Airplay/) | `io.github.qytech:airplay:0.0.10` |
-| [AudioPlayer](https://qytech.github.io/QYDocs/docs/AudioPlayer/) | `io.github.qytech:audioplayer:1.2.13` |
 | [AudioProbe](https://qytech.github.io/QYDocs/docs/AudioProbe/) | `io.github.qytech:qyaudioprobe:0.1.0` |
 | [Cdrom](https://qytech.github.io/QYDocs/docs/Cdrom/) | `io.github.qytech:cdrom:0.2.11` |
 | [DLNA](https://qytech.github.io/QYDocs/docs/DLNA/) | `io.github.qytech:dlna:0.2.10` |
@@ -85,7 +85,7 @@ Android 高保真音频播放组件，支持 DSD、MQA、SACD、CUE 分轨、网
 - ✅ USB / DOP / D2P 硬件输出
 - 已适配设备与固件上的 HDMI ARC 输入播放，使用无参入口 `HdmiArcPlayer()`；与用户选择的 HDMI 输出互斥
 - 支持 Dolby（AC3、E-AC3、TrueHD）与 DTS-HD HDMI 透传输出
-- 当前版本 `1.2.13` 在暂停时保留输出流；DoP 载波不可用时按曲目回退到 DSD 转 PCM。
+- 当前版本 `1.2.14`。详见[接入说明](docs/AudioPlayer/)。
 
 [依赖版本与用法](docs/AudioPlayer/)
 

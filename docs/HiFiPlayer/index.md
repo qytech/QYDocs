@@ -1,6 +1,6 @@
 # HiFiPlayer SDK 接入
 
-NetworkStorage、QYAirPlay2、QYMultiroom 和 ScreenMirror 的当前版本由 QYTech Pages 提供。AudioPlayer、Roon、Qobuz Connect 等 SDK 的当前版本由 Maven Central 提供。[发布仓库](https://github.com/qytech/maven-releases)
+AudioPlayer、NetworkStorage、QYAirPlay2、QYMultiroom 和 ScreenMirror 的当前版本由 QYTech Pages 提供。Roon、Qobuz Connect 等 SDK 的当前版本由 Maven Central 提供。[发布仓库](https://github.com/qytech/maven-releases)
 
 ## 配置 Gradle
 
@@ -9,6 +9,7 @@ NetworkStorage、QYAirPlay2、QYMultiroom 和 ScreenMirror 的当前版本由 QY
 ```kotlin
 maven("https://qytech.github.io/maven-releases/") {
     content {
+        includeModule("io.github.qytech", "audioplayer")
         includeModule("io.github.qytech", "networkstorage")
         includeModule("io.github.qytech", "qyairplay2")
         includeModule("io.github.qytech", "qymultiroom")
@@ -22,6 +23,7 @@ maven("https://qytech.github.io/maven-releases/") {
 <!-- qydocs:dependencies -->
 ```kotlin
 dependencies {
+    implementation("io.github.qytech:audioplayer:1.2.14")
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.4")
     implementation("io.github.qytech:qymultiroom:0.0.7")
@@ -34,7 +36,6 @@ dependencies {
 | SDK | Maven Central 坐标 |
 | --- | --- |
 | [Airplay](https://qytech.github.io/QYDocs/docs/Airplay/) | `io.github.qytech:airplay:0.0.10` |
-| [AudioPlayer](https://qytech.github.io/QYDocs/docs/AudioPlayer/) | `io.github.qytech:audioplayer:1.2.13` |
 | [AudioProbe](https://qytech.github.io/QYDocs/docs/AudioProbe/) | `io.github.qytech:qyaudioprobe:0.1.0` |
 | [Cdrom](https://qytech.github.io/QYDocs/docs/Cdrom/) | `io.github.qytech:cdrom:0.2.11` |
 | [DLNA](https://qytech.github.io/QYDocs/docs/DLNA/) | `io.github.qytech:dlna:0.2.10` |

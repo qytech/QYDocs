@@ -24,7 +24,7 @@ dependencies {
 }
 ```
 
-Cdrom `0.2.11`（与 `0.2.9`、`0.2.10` 同属 Oboe `1.11.0` 系列）请与 AudioPlayer `1.2.13`、Qobuz Connect `0.0.5` 配套使用；同一应用不要混用基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3`。若新项目采用固件租约与 Rust/FFmpeg 链路（不依赖 Oboe），请参见 [QYCdrom](../QYCdrom/)。
+Cdrom `0.2.11`（与 `0.2.9`、`0.2.10` 同属 Oboe `1.11.0` 系列）请与 AudioPlayer `1.2.14`（或 `1.2.13`）、Qobuz Connect `0.0.5` 配套使用；同一应用不要混用基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3`。若新项目采用固件租约与 Rust/FFmpeg 链路（不依赖 Oboe），请参见 [QYCdrom](../QYCdrom/)。
 
 
 
