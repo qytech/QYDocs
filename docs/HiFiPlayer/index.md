@@ -61,4 +61,4 @@ dependencies {
 
 ## 下载宿主 APK
 
-有宿主仓库读取权限的交付用户可登录 GitHub，下载最新正式版的两个签名 APK。APK 的版本跟随宿主 Release，Gradle 依赖使用各 SDK 自己的版本号。[Latest Release](https://github.com/qytech/QYHifiPlayer/releases/latest) · [QYHiFiPlayer](https://github.com/qytech/QYHifiPlayer/releases/latest/download/QYHiFiPlayer-release.apk) · [CadenzaPlayer](https://github.com/qytech/QYHifiPlayer/releases/latest/download/CadenzaPlayer-release.apk)
+有宿主仓库读取权限的交付用户可登录 GitHub，下载最新正式版的 Cadenza 设备端签名 APK。APK 的版本跟随宿主 Release，Gradle 依赖使用各 SDK 自己的版本号。[Latest Release](https://github.com/qytech/QYHifiPlayer/releases/latest) · [CadenzaPlayer](https://github.com/qytech/QYHifiPlayer/releases/latest/download/CadenzaPlayer-release.apk)
