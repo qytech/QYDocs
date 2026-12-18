@@ -8,7 +8,7 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 
 | 模块 | 说明 | 最后更新 |
 |------|------|------|
-| [HiFiPlayer SDK 接入](docs/HiFiPlayer/) | 18 个公开 SDK 的 Maven Central 与 QYTech Pages 坐标及仓库配置 | 2026-12-10 |
+| [HiFiPlayer SDK 接入](docs/HiFiPlayer/) | 18 个公开 SDK 的 Maven Central 与 QYTech Pages 坐标及仓库配置 | 2026-12-18 |
 | [AudioPlayer](docs/AudioPlayer/) | 音频播放、USB Native DSD64、HDMI ARC 输入与多声道透传 | 2026-12-09 |
 | <a href="docs/QYDlna/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qydlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [QYDlna](docs/QYDlna/) · [Changelog](docs/QYDlna/CHANGELOG.md) | Android 局域网 DLNA/UPnP 接收，支持 DMR、DMS、QPlay、OpenHome 队列及播放前输出交接 | 2026-12-09 |
 | <a href="docs/DLNA/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/dlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> [DLNA/QPlay（Deprecated）](docs/DLNA/) | 旧版 DLNA/QPlay 媒体渲染器（0.2.10 移除 `core` 依赖，新项目请使用 QYDlna） | 2026-11-21 |
@@ -20,7 +20,7 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 | <a href="docs/QYCdrom/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qycdrom.svg" alt="Maven Central" style="vertical-align: middle;"></a> [QYCdrom](docs/QYCdrom/) · [Changelog](docs/QYCdrom/CHANGELOG.md) | 基于 Rust 与系统租约的 CD-ROM 驱动与播放 SDK（不依赖 Oboe），支持 DTS 透传回退与原子抓轨 | 2026-11-11 |
 | [NetworkStorage](docs/NetworkStorage/) | SMB/NFS 发现、连接、卸载协调和普通 Android 应用的用户态后端 | 2026-11-21 |
 | <a href="docs/Qobuz/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qobuz-connect.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Qobuz](docs/Qobuz/) · [Changelog](docs/Qobuz/CHANGELOG.md) | Qobuz Connect 设备发现、播放控制与硬件音量同步 | 2026-12-09 |
-| [Roon](docs/Roon/) | Roon RAAT 协议支持，提供 PCM/DSD 输出、MQA 核心解码、音源交接与双网恢复 | 2026-12-09 |
+| [Roon](docs/Roon/) | Roon RAAT 协议支持，提供 PCM/DSD 输出、MQA 核心解码、音源交接与双网恢复 | 2026-12-18 |
 | [QYMultiroom](docs/QYMultiroom/) · [Changelog](docs/QYMultiroom/CHANGELOG.md) | 局域网多房间共享与同步收听 SDK，通过 `MultiRoomFactory` 提供设备、控制和音源入口 | 2026-12-09 |
 | [ScreenMirror](docs/ScreenMirror/) · [Changelog](docs/ScreenMirror/CHANGELOG.md) | 设备端投屏、客户端宽高比和触摸注入 | 2026-11-23 |
 | <a href="docs/SerialPort/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/serialport.svg" alt="Maven Central" style="vertical-align: middle;"></a> [SerialPort](docs/SerialPort/) | Android 串口访问与硬件设备通信 | 2026-11-21 |
@@ -45,6 +45,7 @@ dependencies {
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.4")
     implementation("io.github.qytech:qymultiroom:0.0.7")
+    implementation("io.github.qytech:roon:0.1.11")
     implementation("io.github.qytech:screenmirror:0.1.2")
 }
 ```
@@ -63,7 +64,6 @@ dependencies {
 | [QYMusicIndex](https://qytech.github.io/QYDocs/docs/QYMusicIndex/) | `io.github.qytech:qymusicindex:0.0.1-snapshot` |
 | [QYSpectrum](https://qytech.github.io/QYDocs/docs/QYSpectrum/) | `io.github.qytech:qyspectrum:0.0.1-snapshot` |
 | [Qobuz](https://qytech.github.io/QYDocs/docs/Qobuz/) | `io.github.qytech:qobuz-connect:0.0.5` |
-| [Roon](https://qytech.github.io/QYDocs/docs/Roon/) | `io.github.qytech:roon:0.1.10` |
 | [SerialPort](https://qytech.github.io/QYDocs/docs/SerialPort/) | `io.github.qytech:serialport:0.0.5` |
 | [Spectrum](https://qytech.github.io/QYDocs/docs/Spectrum/) | `io.github.qytech:spectrum:0.2.3` |
 <!-- /qydocs:dependencies -->
@@ -260,21 +260,21 @@ implementation("io.github.qytech:qobuz-connect:0.0.5")
 
 ### Roon
 
-[Maven Central](https://central.sonatype.com/artifact/io.github.qytech/roon)
+[QYTech Maven 发布仓库](https://github.com/qytech/maven-releases)
 
 Roon Raat 协议支持，提供 PCM/DSD 音频串流、MQA 核心解码、动态信号路径与双向音量同步。
 
-- ✅ Roon Raat 协议支持（1.1.48）
+- ✅ Roon RAAT 协议支持（1.1.50，单一 16 KB 页对齐 `libroon.so`）
 - ✅ PCM 与 DSD 输出，支持格式由当前设备和输出通道决定
 - ✅ MQA 核心解码（第一层展开）与状态指示
 - ✅ 动态信号路径识别（模拟 / 数字 / USB）
 - ✅ 双向硬件音量联动与静音控制
 - ✅ 封面与多语言元数据实时同步
 - ✅ 网络恢复后的服务重连；恢复播放需由 Roon 端明确发起
-- 当前版本 `0.1.10` 支持配置 PCM 缓冲时长、Native DSD 预填充和输出相位偏移。详见[接入说明](docs/Roon/)。
+- 当前版本 `0.1.11`。详见[接入说明](docs/Roon/)。
 
 ```kotlin
-implementation("io.github.qytech:roon:0.1.10")
+implementation("io.github.qytech:roon:0.1.11")
 ```
 
 ---
@@ -373,4 +373,4 @@ implementation("io.github.qytech:qymusicindex:0.0.1-snapshot")
 
 ---
 
-> 仓库最后更新：2026-12-10
+> 仓库最后更新：2026-12-18

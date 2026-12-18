@@ -1,6 +1,6 @@
 # HiFiPlayer SDK 接入
 
-AudioPlayer、NetworkStorage、QYAirPlay2、QYMultiroom 和 ScreenMirror 的当前版本由 QYTech Pages 提供。Roon、Qobuz Connect 等 SDK 的当前版本由 Maven Central 提供。[发布仓库](https://github.com/qytech/maven-releases)
+AudioPlayer、NetworkStorage、QYAirPlay2、QYMultiroom、Roon 和 ScreenMirror 的当前版本由 QYTech Pages 提供。Qobuz Connect 等其余 SDK 的当前版本由 Maven Central 提供。[发布仓库](https://github.com/qytech/maven-releases)
 
 ## 配置 Gradle
 
@@ -13,6 +13,7 @@ maven("https://qytech.github.io/maven-releases/") {
         includeModule("io.github.qytech", "networkstorage")
         includeModule("io.github.qytech", "qyairplay2")
         includeModule("io.github.qytech", "qymultiroom")
+        includeModule("io.github.qytech", "roon")
         includeModule("io.github.qytech", "screenmirror")
     }
 }
@@ -27,6 +28,7 @@ dependencies {
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.4")
     implementation("io.github.qytech:qymultiroom:0.0.7")
+    implementation("io.github.qytech:roon:0.1.11")
     implementation("io.github.qytech:screenmirror:0.1.2")
 }
 ```
@@ -45,7 +47,6 @@ dependencies {
 | [QYMusicIndex](https://qytech.github.io/QYDocs/docs/QYMusicIndex/) | `io.github.qytech:qymusicindex:0.0.1-snapshot` |
 | [QYSpectrum](https://qytech.github.io/QYDocs/docs/QYSpectrum/) | `io.github.qytech:qyspectrum:0.0.1-snapshot` |
 | [Qobuz](https://qytech.github.io/QYDocs/docs/Qobuz/) | `io.github.qytech:qobuz-connect:0.0.5` |
-| [Roon](https://qytech.github.io/QYDocs/docs/Roon/) | `io.github.qytech:roon:0.1.10` |
 | [SerialPort](https://qytech.github.io/QYDocs/docs/SerialPort/) | `io.github.qytech:serialport:0.0.5` |
 | [Spectrum](https://qytech.github.io/QYDocs/docs/Spectrum/) | `io.github.qytech:spectrum:0.2.3` |
 <!-- /qydocs:dependencies -->

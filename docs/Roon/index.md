@@ -1,19 +1,21 @@
 # Roon Android SDK
 
-[Maven Central](https://central.sonatype.com/artifact/io.github.qytech/roon)
+[QYTech Maven 发布仓库](https://github.com/qytech/maven-releases)
 
-当前版本为 `0.1.10`。宿主可调用 `RoonServiceManager.updateOutputConfig(config)`，通过 `RoonOutputConfig` 设置 PCM 缓冲时长、Native DSD 预填充和输出相位偏移。
+当前版本为 `0.1.11`。本版将底层 RAAT SDK 升级至 `1.1.50`（含 `libuv 1.53.0`、`Lua 5.3.6`、`jansson 2.15.1`、`libFLAC 1.5.0`），静态链接为单一 16 KB 页对齐的 `libroon.so`，补齐 `sendmmsg` 时钟路由拦截，并修复多处内存泄漏与跨线程竞态。
 
 ## 依赖与运行环境
 
 ```kotlin
 // settings.gradle.kts 的 dependencyResolutionManagement.repositories 中
-mavenCentral()
+maven("https://qytech.github.io/maven-releases/") {
+    content { includeModule("io.github.qytech", "roon") }
+}
 ```
 
 ```kotlin
 // 模块 build.gradle.kts 的 dependencies 中
-implementation("io.github.qytech:roon:0.1.10")
+implementation("io.github.qytech:roon:0.1.11")
 ```
 
 - Android API 29+，仅提供 `arm64-v8a`；宿主需包含 SDK 的 Native 库。
@@ -105,18 +107,28 @@ RoonServiceManager.init(
 
 ## 验证范围与已知限制
 
-集成时请核对最终 APK 实际使用的 SDK 版本。当前版本通过 Maven Central 分发。[0.1.10 POM](https://repo.maven.apache.org/maven2/io/github/qytech/roon/0.1.10/roon-0.1.10.pom)
+集成时请核对最终 APK 实际使用的 SDK 版本。当前版本 `0.1.11`（原始 GPG 签名制品）通过 QYTech GitHub Pages Maven 仓库分发，见 [0.1.11 POM](https://qytech.github.io/maven-releases/io/github/qytech/roon/0.1.11/roon-0.1.11.pom) · [0.1.11 AAR](https://qytech.github.io/maven-releases/io/github/qytech/roon/0.1.11/roon-0.1.11.aar)（SHA-256：`bd2d3e4f82ef792e7a287f91d5736e0dea210b563094a6179eab5ea3eaab02c4`）。
 
-历史版本 0.1.9 通过 QYTech Maven 仓库分发。[0.1.9 POM](https://qytech.github.io/maven-releases/io/github/qytech/roon/0.1.9/roon-0.1.9.pom)
+历史版本 `0.1.10` 通过 Maven Central 分发，见 [0.1.10 POM](https://repo.maven.apache.org/maven2/io/github/qytech/roon/0.1.10/roon-0.1.10.pom)；`0.1.9` 通过 QYTech Maven 仓库分发，见 [0.1.9 POM](https://qytech.github.io/maven-releases/io/github/qytech/roon/0.1.9/roon-0.1.9.pom)。
 
 已公开的 [0.1.5 验证范围与已知限制](https://github.com/qytech/QYDocs/blob/dee9adf433b37300663f58d8d6f28dbb0df597dc/docs/Roon/index.md#验证范围与已知限制) 可供查阅。
 
 - `0.1.5` 修复了断网后最终退出时调用失效回调导致的已知崩溃路径；不代表 RAAT SDK 内部所有生命周期缺陷均已修复。
 - 普通暂停期间，已排队的音频可能继续输出至队列排空；暂停即时静音与快速恢复需在目标设备上复验。
 - 上述历史回归未覆盖物理听音、小时级长稳、物理网线插拔、其他格式/输出或 64 位 HAL 服务播放。分组同步、DSD/DoP、双向音源切换等场景仍需在目标设备上分别验收；`0.1.8` 的网络修复不改变这些验收要求。
-- 同一宿主集成多个包含 `libuv.so` 的协议 SDK 时，需以最终 APK 中实际加载的库验证发现、时钟同步及网络切换后的重新播放。
+- 自 `0.1.11` 起，RAAT 及其 `libuv` 等依赖已静态链接进单一 `libroon.so`，不再随 AAR 分发独立的 `libuv.so` 或 `libraat*.so`；若同一宿主仍集成其他包含 `libuv.so` 的协议 SDK，仍需以最终 APK 实际加载结果验证发现、时钟同步及网络切换后的重新播放。
 
 ## 更新日志
+
+### v0.1.11（2026-12-18）
+
+- 升级底层 RAAT SDK 至 `1.1.50`，同步升级内嵌依赖（`libuv 1.53.0`、`Lua 5.3.6`、`jansson 2.15.1`、`libFLAC 1.5.0`）。
+- 改为将 9 个 `arm64-v8a` 静态库链接进单一 `libroon.so`（全部 ELF `LOAD` 段满足 `0x4000` / 16 KB 页对齐），移除原 17 个独立 `.so` 与冗余插件。
+- 在时钟路由层补齐 `sendmmsg` 拦截以适配 `libuv 1.53.0` 批量 UDP 发包。
+- 新增独立 `RAATCLKQ` 原生对时应答线程及 RAII 析构 `detach` 保护，稳定呈现时钟相位，修复高码率欠载卡死、进程退出析构异常与稳态时钟饿死。
+- 修复多处 `json_dumps` / `strdup` 泄漏及 Android 输出插件销毁时未释放 `self->config` 引用的问题；按 RAAT `1.1.50` 契约调整 `RaatApp` 启停与销毁顺序（先释放设备再释放各插件与日志）。
+- 为传输插件 `metadata_callback` 补齐原子快照并发保护，并为 `RaatApp::sendButton` / `sendSeek` 增加互斥锁与启停守卫，消除与停止销毁过程的跨线程竞态。
+- 保留现有 `RoonServiceManager`、AIDL 回调、输出准备接口与独立 `:roon_process` 进程；无需变更宿主调用。
 
 ### v0.1.10（2026-12-03）
 
