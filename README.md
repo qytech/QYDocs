@@ -15,7 +15,7 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 | <a href="docs/Airplay/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/airplay.svg" alt="Maven Central" style="vertical-align: middle;"></a> [AirPlay（Deprecated）](docs/Airplay/) | 旧版 AirPlay 接收与会话接入，新项目推荐使用 QYAirPlay2 | 2026-09-30 |
 | <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [QYAirPlay2](docs/QYAirPlay2/) · [Changelog](docs/QYAirPlay2/CHANGELOG.md) | AirPlay 音频接收与播放，支持多手机播放接管、歌曲信息与封面、硬件音量及输出释放回调 | 2026-12-01 |
 | <a href="docs/Spectrum/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/spectrum.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Spectrum](docs/Spectrum/) | 音频频谱与 VU 表组件，支持真实响度和峰值显示 | 2026-11-21 |
-| <a href="docs/QYSpectrum/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qyspectrum.svg" alt="Maven Central" style="vertical-align: middle;"></a> [QYSpectrum](docs/QYSpectrum/) · [Changelog](docs/QYSpectrum/CHANGELOG.md) | 基于 ARM NEON SIMD 与 Rust JNI 的实时频谱与弹道 VU 表引擎（`0.0.1-snapshot` 预发布） | 2026-09-16 |
+| <a href="docs/QYSpectrum/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qyspectrum.svg" alt="Maven Central" style="vertical-align: middle;"></a> [QYSpectrum](docs/QYSpectrum/) · [Changelog](docs/QYSpectrum/CHANGELOG.md) | 基于 ARM NEON SIMD 与 Rust JNI 的实时频谱与弹道 VU 表引擎 | 2026-12-18 |
 | <a href="docs/Cdrom/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/cdrom.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Cdrom](docs/Cdrom/) · [Changelog](docs/Cdrom/CHANGELOG.md) | USB 光驱控制库（C++/Oboe），支持 CD 播放、DTS 能力协商与有界恢复、原子抓轨及硬件控制 | 2026-12-09 |
 | <a href="docs/QYCdrom/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qycdrom.svg" alt="Maven Central" style="vertical-align: middle;"></a> [QYCdrom](docs/QYCdrom/) · [Changelog](docs/QYCdrom/CHANGELOG.md) | 基于 Rust 与系统租约的 CD-ROM 驱动与播放 SDK（不依赖 Oboe），支持 DTS 透传回退与原子抓轨 | 2026-11-11 |
 | [NetworkStorage](docs/NetworkStorage/) | SMB/NFS 发现、连接、卸载协调和普通 Android 应用的用户态后端 | 2026-11-21 |
@@ -62,7 +62,7 @@ dependencies {
 | [QYCdrom](https://qytech.github.io/QYDocs/docs/QYCdrom/) | `io.github.qytech:qycdrom:0.0.3` |
 | [QYDlna](https://qytech.github.io/QYDocs/docs/QYDlna/) | `io.github.qytech:qydlna:0.1.3` |
 | [QYMusicIndex](https://qytech.github.io/QYDocs/docs/QYMusicIndex/) | `io.github.qytech:qymusicindex:0.0.1-snapshot` |
-| [QYSpectrum](https://qytech.github.io/QYDocs/docs/QYSpectrum/) | `io.github.qytech:qyspectrum:0.0.1-snapshot` |
+| [QYSpectrum](https://qytech.github.io/QYDocs/docs/QYSpectrum/) | `io.github.qytech:qyspectrum:0.0.3` |
 | [Qobuz](https://qytech.github.io/QYDocs/docs/Qobuz/) | `io.github.qytech:qobuz-connect:0.0.5` |
 | [SerialPort](https://qytech.github.io/QYDocs/docs/SerialPort/) | `io.github.qytech:serialport:0.0.5` |
 | [Spectrum](https://qytech.github.io/QYDocs/docs/Spectrum/) | `io.github.qytech:spectrum:0.2.3` |
@@ -187,10 +187,10 @@ implementation("io.github.qytech:qyairplay2:0.1.4")
 
 基于 ARM NEON SIMD 与 Rust Direct JNI（Android API 29+、`arm64-v8a`）的实时音频频谱与弹道 VU 表引擎，支持 ALSA 硬件/数字回环捕获（含 Rockchip PDM 音量校准）与播放器后级 PCM 无锁注入。
 
-- 当前版本 `0.0.1-snapshot`（2026-09-16，预发布快照）：详见[接入说明](docs/QYSpectrum/)和[更新日志](docs/QYSpectrum/CHANGELOG.md)
+- 当前版本 `0.0.3`。详见[接入说明](docs/QYSpectrum/)。
 
 ```kotlin
-implementation("io.github.qytech:qyspectrum:0.0.1-snapshot")
+implementation("io.github.qytech:qyspectrum:0.0.3")
 ```
 
 ---

@@ -5,20 +5,20 @@
 
 QYSpectrum（`io.github.qytech:qyspectrum`）是基于 ARM NEON SIMD 与 Rust Direct JNI 的实时音频频谱与弹道 VU 表引擎，支持 ALSA 硬件/数字回环捕获（含硬件 PDM 音量校准）、播放器后级 PCM 直传监听与 `DirectByteBuffer` 快速分析路径。对外统一入口为 `com.qytech.qyspectrum.QYSpectrum`。
 
-> 当前版本：`0.0.1-snapshot`（2026-09-16，预发布快照版本；另有传统 Java/Oboe 组件 [Spectrum](../Spectrum/)）。版本变化见[更新日志](CHANGELOG.md)。
+> 当前版本：`0.0.3`（2026-12-11，通过 Maven Central 分发；另有传统 Java/Oboe 组件 [Spectrum](../Spectrum/)）。[0.0.3 POM](https://repo.maven.apache.org/maven2/io/github/qytech/qyspectrum/0.0.3/qyspectrum-0.0.3.pom) · [0.0.3 AAR](https://repo.maven.apache.org/maven2/io/github/qytech/qyspectrum/0.0.3/qyspectrum-0.0.3.aar)（SHA-256：`4e624b543392440a645acebfd207e0e4c95ec412d231f06d1c2f17680d5cdd0a`）· [更新日志](CHANGELOG.md)。
 
 ## 依赖与运行环境
 
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:qyspectrum:0.0.1-snapshot")
+    implementation("io.github.qytech:qyspectrum:0.0.3")
 }
 ```
 
-- Android API 29+，Java 17，仅提供 `arm64-v8a`（内置 `libqy_spectrum.so`）。
+- Android API 29+，Java 17，仅提供 `arm64-v8a`（内置 16 KB 页对齐 `libqy_spectrum.so`）。
 - 未额外声明危险权限；硬件声卡直采与数字回环依赖配套固件及底层 ALSA 音频路径支持。
 
-## 核心能力（v0.0.1-snapshot）
+## 核心能力（v0.0.3）
 
 - **实时捕获会话**：`QYSpectrum.createCaptureSession(...)` 管理声卡发现、路由切换与 Rockchip PDM 硬件增益校准，暴露 `state: StateFlow<CaptureSessionState>` 与 `frames: StateFlow<SpectrumFrame?>`。
 - **播放器后级 PCM 监听**：`QYSpectrum.createPlaybackTap(...)` 通过原生无锁环形缓冲接收 PCM 数据（支持 `PCM16_LE`、`PCM24_LE`、`PCM32_LE`、`FLOAT32_LE`），在非实时线程按渲染节拍计算 `SpectrumFrame`。
@@ -73,7 +73,7 @@ import com.qytech.qyspectrum.QYSpectrum
 
 val tap = QYSpectrum.createPlaybackTap(
     sampleRateHz = 44100,
-    fftSize = 4096,
+    fftSize = 8192,
     pcmFormat = PcmFormat.PCM16_STEREO,
 )
 
