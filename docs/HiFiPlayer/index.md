@@ -1,6 +1,6 @@
 # HiFiPlayer SDK 接入
 
-AudioPlayer、NetworkStorage、QYAirPlay2、QYMultiroom、Roon 和 ScreenMirror 的当前版本由 QYTech Pages 提供。Qobuz Connect 等其余 SDK 的当前版本由 Maven Central 提供。[发布仓库](https://github.com/qytech/maven-releases)
+AudioPlayer、Cdrom、NetworkStorage、QYAirPlay2、QYMultiroom、Roon 和 ScreenMirror 的当前版本由 QYTech Pages 提供。Qobuz Connect 等其余 SDK 的当前版本由 Maven Central 提供。[发布仓库](https://github.com/qytech/maven-releases)
 
 ## 配置 Gradle
 
@@ -10,6 +10,7 @@ AudioPlayer、NetworkStorage、QYAirPlay2、QYMultiroom、Roon 和 ScreenMirror 
 maven("https://qytech.github.io/maven-releases/") {
     content {
         includeModule("io.github.qytech", "audioplayer")
+        includeModule("io.github.qytech", "cdrom")
         includeModule("io.github.qytech", "networkstorage")
         includeModule("io.github.qytech", "qyairplay2")
         includeModule("io.github.qytech", "qymultiroom")
@@ -25,6 +26,7 @@ maven("https://qytech.github.io/maven-releases/") {
 ```kotlin
 dependencies {
     implementation("io.github.qytech:audioplayer:1.2.14")
+    implementation("io.github.qytech:cdrom:0.2.12")
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.4")
     implementation("io.github.qytech:qymultiroom:0.0.7")
@@ -39,7 +41,6 @@ dependencies {
 | --- | --- |
 | [Airplay](https://qytech.github.io/QYDocs/docs/Airplay/) | `io.github.qytech:airplay:0.0.10` |
 | [AudioProbe](https://qytech.github.io/QYDocs/docs/AudioProbe/) | `io.github.qytech:qyaudioprobe:0.1.0` |
-| [Cdrom](https://qytech.github.io/QYDocs/docs/Cdrom/) | `io.github.qytech:cdrom:0.2.11` |
 | [DLNA](https://qytech.github.io/QYDocs/docs/DLNA/) | `io.github.qytech:dlna:0.2.10` |
 | [MediaScanner](https://qytech.github.io/QYDocs/docs/MediaScanner/) | `io.github.qytech:qymediascanner:0.1.1` |
 | [QYCdrom](https://qytech.github.io/QYDocs/docs/QYCdrom/) | `io.github.qytech:qycdrom:0.0.3` |
@@ -54,6 +55,7 @@ dependencies {
 ## 模块文档
 
 - [AudioPlayer](../AudioPlayer/index.md) 支持通过 Android USB Host 向已授权的山灵 UA4 输出双声道 Native DSD64。
+- [Cdrom](../Cdrom/index.md) 支持 USB 光驱控制、CD 播放、原始音轨读取和 WAV 抓轨。
 - [NetworkStorage](../NetworkStorage/index.md) 允许普通 Android 应用注册自己的 SMB/NFS 用户态后端。
 - [QYAirPlay2](../QYAirPlay2/index.md) 提供局域网 AirPlay 音频接收、播放控制和切换音源时的输出释放回调。
 - [QYMultiroom](../QYMultiroom/index.md) 提供设备间同步收听、共享分组及播放器接入。

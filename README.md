@@ -8,18 +8,18 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 
 | 模块 | 说明 | 最后更新 |
 |------|------|------|
-| [HiFiPlayer SDK 接入](docs/HiFiPlayer/) | 18 个公开 SDK 的 Maven Central 与 QYTech Pages 坐标及仓库配置 | 2026-12-18 |
-| [AudioPlayer](docs/AudioPlayer/) | 音频播放、USB Native DSD64、HDMI ARC 输入与多声道透传 | 2026-12-09 |
+| [HiFiPlayer SDK 接入](docs/HiFiPlayer/) | 18 个公开 SDK 的 Maven Central 与 QYTech Pages 坐标及仓库配置 | 2026-12-21 |
+| [AudioPlayer](docs/AudioPlayer/) | 音频播放、USB Native DSD64、HDMI ARC 输入与多声道透传 | 2026-12-21 |
 | <a href="docs/QYDlna/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qydlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [QYDlna](docs/QYDlna/) · [Changelog](docs/QYDlna/CHANGELOG.md) | Android 局域网 DLNA/UPnP 接收，支持 DMR、DMS、QPlay、OpenHome 队列及播放前输出交接 | 2026-12-09 |
 | <a href="docs/DLNA/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/dlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> [DLNA/QPlay（Deprecated）](docs/DLNA/) | 旧版 DLNA/QPlay 媒体渲染器（0.2.10 移除 `core` 依赖，新项目请使用 QYDlna） | 2026-11-21 |
 | <a href="docs/Airplay/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/airplay.svg" alt="Maven Central" style="vertical-align: middle;"></a> [AirPlay（Deprecated）](docs/Airplay/) | 旧版 AirPlay 接收与会话接入，新项目推荐使用 QYAirPlay2 | 2026-09-30 |
 | <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [QYAirPlay2](docs/QYAirPlay2/) · [Changelog](docs/QYAirPlay2/CHANGELOG.md) | AirPlay 音频接收与播放，支持多手机播放接管、歌曲信息与封面、硬件音量及输出释放回调 | 2026-12-01 |
 | <a href="docs/Spectrum/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/spectrum.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Spectrum](docs/Spectrum/) | 音频频谱与 VU 表组件，支持真实响度和峰值显示 | 2026-11-21 |
 | <a href="docs/QYSpectrum/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qyspectrum.svg" alt="Maven Central" style="vertical-align: middle;"></a> [QYSpectrum](docs/QYSpectrum/) · [Changelog](docs/QYSpectrum/CHANGELOG.md) | 基于 ARM NEON SIMD 与 Rust JNI 的实时频谱与弹道 VU 表引擎 | 2026-12-18 |
-| <a href="docs/Cdrom/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/cdrom.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Cdrom](docs/Cdrom/) · [Changelog](docs/Cdrom/CHANGELOG.md) | USB 光驱控制库（C++/Oboe），支持 CD 播放、DTS 能力协商与有界恢复、原子抓轨及硬件控制 | 2026-12-09 |
+| [Cdrom](docs/Cdrom/) · [Changelog](docs/Cdrom/CHANGELOG.md) | USB 光驱控制库（C++/Oboe），支持 CD 播放、DTS 能力协商与有界恢复、原子抓轨及硬件控制 | 2026-12-21 |
 | <a href="docs/QYCdrom/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qycdrom.svg" alt="Maven Central" style="vertical-align: middle;"></a> [QYCdrom](docs/QYCdrom/) · [Changelog](docs/QYCdrom/CHANGELOG.md) | 基于 Rust 与系统租约的 CD-ROM 驱动与播放 SDK（不依赖 Oboe），支持 DTS 透传回退与原子抓轨 | 2026-11-11 |
 | [NetworkStorage](docs/NetworkStorage/) | SMB/NFS 发现、连接、卸载协调和普通 Android 应用的用户态后端 | 2026-11-21 |
-| <a href="docs/Qobuz/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qobuz-connect.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Qobuz](docs/Qobuz/) · [Changelog](docs/Qobuz/CHANGELOG.md) | Qobuz Connect 设备发现、播放控制与硬件音量同步 | 2026-12-09 |
+| <a href="docs/Qobuz/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qobuz-connect.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Qobuz](docs/Qobuz/) · [Changelog](docs/Qobuz/CHANGELOG.md) | Qobuz Connect 设备发现、播放控制与硬件音量同步 | 2026-12-21 |
 | [Roon](docs/Roon/) | Roon RAAT 协议支持，提供 PCM/DSD 输出、MQA 核心解码、音源交接与双网恢复 | 2026-12-18 |
 | [QYMultiroom](docs/QYMultiroom/) · [Changelog](docs/QYMultiroom/CHANGELOG.md) | 局域网多房间共享与同步收听 SDK，通过 `MultiRoomFactory` 提供设备、控制和音源入口 | 2026-12-09 |
 | [ScreenMirror](docs/ScreenMirror/) · [Changelog](docs/ScreenMirror/CHANGELOG.md) | 设备端投屏、客户端宽高比和触摸注入 | 2026-11-23 |
@@ -42,6 +42,7 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 ```kotlin
 dependencies {
     implementation("io.github.qytech:audioplayer:1.2.14")
+    implementation("io.github.qytech:cdrom:0.2.12")
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.4")
     implementation("io.github.qytech:qymultiroom:0.0.7")
@@ -56,7 +57,6 @@ dependencies {
 | --- | --- |
 | [Airplay](https://qytech.github.io/QYDocs/docs/Airplay/) | `io.github.qytech:airplay:0.0.10` |
 | [AudioProbe](https://qytech.github.io/QYDocs/docs/AudioProbe/) | `io.github.qytech:qyaudioprobe:0.1.0` |
-| [Cdrom](https://qytech.github.io/QYDocs/docs/Cdrom/) | `io.github.qytech:cdrom:0.2.11` |
 | [DLNA](https://qytech.github.io/QYDocs/docs/DLNA/) | `io.github.qytech:dlna:0.2.10` |
 | [MediaScanner](https://qytech.github.io/QYDocs/docs/MediaScanner/) | `io.github.qytech:qymediascanner:0.1.1` |
 | [QYCdrom](https://qytech.github.io/QYDocs/docs/QYCdrom/) | `io.github.qytech:qycdrom:0.0.3` |
@@ -197,7 +197,7 @@ implementation("io.github.qytech:qyspectrum:0.0.3")
 
 ### Cdrom
 
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.qytech/cdrom.svg)](https://central.sonatype.com/artifact/io.github.qytech/cdrom)
+[QYTech Maven 发布仓库](https://github.com/qytech/maven-releases)
 
 Android 平台外部 USB 光驱控制库。支持 CD 播放（基于 Native Oboe）、光盘信息获取（CDDB/FreeDB）、抓轨以及硬件控制（进出仓）。
 
@@ -206,10 +206,10 @@ Android 平台外部 USB 光驱控制库。支持 CD 播放（基于 Native Oboe
 - ✅ 元数据支持：支持计算 DiscID（FreeDB/GnuDB 标准）
 - ✅ 混合模式支持：完美处理 Mixed Mode CD（数据 + 音频）
 - ✅ 抓轨功能：支持将 CD 音频轨道提取保存为 WAV 文件
-- 当前版本 `0.2.11`：支持 `CdOutputCapabilities` 输出协商、异步 `release(onComplete)`、`16 → 10 → 1` 扇区读盘缓存与 100 ms 有界解码恢复；使用 Oboe 1.11，与同样基于 Oboe 1.11 的 [AudioPlayer](docs/AudioPlayer/) 配套，详见[接入说明](docs/Cdrom/)和[更新日志](docs/Cdrom/CHANGELOG.md)
+- 当前版本 `0.2.12`。详见[接入说明](docs/Cdrom/)。
 
 ```kotlin
-implementation("io.github.qytech:cdrom:0.2.11")
+implementation("io.github.qytech:cdrom:0.2.12")
 ```
 
 ---
@@ -254,7 +254,7 @@ Qobuz Connect Android SDK，基于 Oboe 的音频输出、设备发现与播放�
 implementation("io.github.qytech:qobuz-connect:0.0.5")
 ```
 
-同一应用可配套使用基于 Oboe 1.11 的 [AudioPlayer](docs/AudioPlayer/) `1.2.13`、Cdrom `0.2.11` 和 Qobuz Connect `0.0.5`。不要混用基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3`。
+同一应用可配套使用基于 Oboe 1.11 的 [AudioPlayer](docs/AudioPlayer/) `1.2.13`、[Cdrom](docs/Cdrom/) 和 Qobuz Connect `0.0.5`。不要混用基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3`。
 
 ---
 
@@ -373,4 +373,4 @@ implementation("io.github.qytech:qymusicindex:0.0.1-snapshot")
 
 ---
 
-> 仓库最后更新：2026-12-18
+> 仓库最后更新：2026-12-21

@@ -1,7 +1,6 @@
 # Android External CD-ROM Library (CdRom)
 
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.qytech/cdrom.svg)](https://central.sonatype.com/artifact/io.github.qytech/cdrom)
-[![Changelog](https://img.shields.io/badge/Changelog-CHANGELOG.md-blue.svg)](./CHANGELOG.md)
+[QYTech Maven 发布仓库](https://github.com/qytech/maven-releases) · [更新日志](./CHANGELOG.md)
 
 
 
@@ -13,18 +12,31 @@
 
 
 
-在你的 `build.gradle.kts` (Kotlin DSL) 中添加：
-
-
+Cdrom `0.2.12` 通过 QYTech Pages 发布，仅提供 `arm64-v8a`。在项目的 `settings.gradle.kts` 中加入 QYTech 仓库，保留已有的 Google Maven 和 Maven Central 仓库以解析传递依赖。
 
 ```kotlin
-dependencies {
-    // 请使用最新版本
-    implementation("io.github.qytech:cdrom:0.2.11")
+dependencyResolutionManagement {
+    repositories {
+        maven("https://qytech.github.io/maven-releases/") {
+            content { includeModule("io.github.qytech", "cdrom") }
+        }
+        google()
+        mavenCentral()
+    }
 }
 ```
 
-Cdrom `0.2.11`（与 `0.2.9`、`0.2.10` 同属 Oboe `1.11.0` 系列）请与 AudioPlayer `1.2.14`（或 `1.2.13`）、Qobuz Connect `0.0.5` 配套使用；同一应用不要混用基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3`。若新项目采用固件租约与 Rust/FFmpeg 链路（不依赖 Oboe），请参见 [QYCdrom](../QYCdrom/)。
+在模块的 `build.gradle.kts` 中添加依赖。
+
+```kotlin
+dependencies {
+    implementation("io.github.qytech:cdrom:0.2.12")
+}
+```
+
+[0.2.12 AAR](https://qytech.github.io/maven-releases/io/github/qytech/cdrom/0.2.12/cdrom-0.2.12.aar) · [对应源码包](https://qytech.github.io/maven-releases/io/github/qytech/cdrom/0.2.12/cdrom-0.2.12-sources.jar)
+
+Cdrom `0.2.12`（与 `0.2.9` 至 `0.2.11` 同属 Oboe `1.11.0` 系列）请与 AudioPlayer `1.2.14`（或 `1.2.13`）、Qobuz Connect `0.0.5` 配套使用；同一应用不要混用基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3`。若新项目采用固件租约与 Rust/FFmpeg 链路（不依赖 Oboe），请参见 [QYCdrom](../QYCdrom/)。
 
 
 
@@ -288,6 +300,12 @@ fun release() {
 ## 更新日志 (Changelog)
 
 > 完整独立变更历史请参阅专属更新日志文档：**[CHANGELOG.md](./CHANGELOG.md)**
+
+### v0.2.12（2026-12-21）
+
+- `CdromController.readAudioTrack` 在同一次读盘期间复用 JNI 线程附着，保持回调线程身份一致。
+- 直接切轨时，旧音轨的停止通知只发给原监听器。
+- 停止读盘后，丢弃此前发起的读取操作迟到的 PCM 数据和进度回调。
 
 ### v0.2.11（2026-11-11）
 

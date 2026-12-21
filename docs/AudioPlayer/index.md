@@ -18,7 +18,7 @@ maven("https://qytech.github.io/maven-releases/") {
 implementation("io.github.qytech:audioplayer:1.2.14")
 ```
 
-AudioPlayer `1.2.14` 与 `1.2.13` 均使用 Oboe 1.11。同一应用集成 Cdrom 或 Qobuz Connect 时，请配套使用 Cdrom `0.2.11`（`0.2.9`–`0.2.11` 均基于 Oboe 1.11）、Qobuz Connect `0.0.5`；不要与基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3` 混用。
+AudioPlayer `1.2.14` 与 `1.2.13` 均使用 Oboe 1.11。同一应用集成 Cdrom 或 Qobuz Connect 时，请配套使用 Cdrom `0.2.12` 和 Qobuz Connect `0.0.5`。Cdrom `0.2.9`–`0.2.12` 均基于 Oboe 1.11，不能与基于 Oboe 1.10 的 Cdrom `0.2.8` 或 Qobuz Connect `0.0.3` 混用。请在 QYTech 仓库过滤条件中同时加入 `cdrom`。[仓库配置示例](../HiFiPlayer/index.md)
 
 ## 功能特性
 
