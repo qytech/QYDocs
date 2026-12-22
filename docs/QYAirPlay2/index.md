@@ -2,7 +2,7 @@
 
 QYAirPlay2 为 Android 设备提供局域网 AirPlay 音频接收与播放、歌曲信息与封面，以及对手机的播放控制。接入入口为 `com.qytech.airplay.QYAirPlay2`。
 
-> 当前版本为 `0.1.5`，发布于 2026-12-22。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.5/qyairplay2-0.1.5.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.5/qyairplay2-0.1.5.aar.sha256)
+> 当前版本为 `0.1.6`，发布于 2026-12-22。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.6/qyairplay2-0.1.6.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.6/qyairplay2-0.1.6.aar.sha256)
 
 ## 1. 环境与依赖
 
@@ -23,7 +23,7 @@ maven("https://qytech.github.io/maven-releases/") {
 
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:qyairplay2:0.1.5")
+    implementation("io.github.qytech:qyairplay2:0.1.6")
 }
 ```
 
@@ -278,13 +278,14 @@ fun onLocalVolumeApplied(level: Int, muted: Boolean) {
 
 ## 6. 升级与使用说明
 
-- 从 `0.1.4` 升级时，将依赖更新至 `0.1.5`，沿用上述 Pages 仓库。使用 AAR 随附的 `libqy_airplay.so`，避免混用旧版原生库。需要同步本机音量时，按第 4 节接入本机调音事件。
+- 从 `0.1.5` 升级至 `0.1.6` 无需修改调用代码。使用 AAR 随附的 `libqy_airplay.so`，避免混用旧版原生库。发布版 SDK 的 `QYAirPlayNetwork` 仅输出告警和错误，宿主开启 Debug 也不会启用协议明细。
+- 从 `0.1.4` 升级时，沿用上述 Pages 仓库。需要同步本机音量时，按第 4 节接入本机调音事件。
 - 从 `0.1.3` 升级时，先添加上述仓库再更新依赖，现有启动和输出交接接口可继续使用。
 - `0.1.3` 新增 `disconnect(complete: (Boolean) -> Unit)`，等待会话和 `AudioTrack` 输出释放后再继续切换其他音源；原有 `disconnect()` 与 `start()` 用法不变。
 - `0.1.1` 改善首次播放、切歌、重连及播放恢复；网络抖动时可能短暂停顿并恢复，实际响应取决于发送端、网络与设备。
 - 从 `0.0.1-snapshot` 升级后，重新编译所有依赖 SDK 的模块。现有 `QYAirPlay2` 常用方法和双参数音量回调可继续使用。
 - 多台手机使用同一设备时，后发起播放的手机会接管当前播放；仅浏览设备不会中断音乐。
 - 关闭功能时停止接收端并移除监听，宿主自行创建的协程也应按其生命周期取消。
-- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.5/qyairplay2-0.1.5-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.5/qyairplay2-0.1.5-sources.jar)
+- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.6/qyairplay2-0.1.6-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.6/qyairplay2-0.1.6-sources.jar)
 
 返回[文档首页](../../README.md)。
