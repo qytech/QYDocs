@@ -28,7 +28,7 @@ dependencies {
     implementation("io.github.qytech:audioplayer:1.2.14")
     implementation("io.github.qytech:cdrom:0.2.12")
     implementation("io.github.qytech:networkstorage:0.1.12")
-    implementation("io.github.qytech:qyairplay2:0.1.4")
+    implementation("io.github.qytech:qyairplay2:0.1.5")
     implementation("io.github.qytech:qymultiroom:0.0.7")
     implementation("io.github.qytech:roon:0.1.11")
     implementation("io.github.qytech:screenmirror:0.1.2")
@@ -57,7 +57,7 @@ dependencies {
 - [AudioPlayer](../AudioPlayer/index.md) 支持通过 Android USB Host 向已授权的山灵 UA4 输出双声道 Native DSD64。
 - [Cdrom](../Cdrom/index.md) 支持 USB 光驱控制、CD 播放、原始音轨读取和 WAV 抓轨。
 - [NetworkStorage](../NetworkStorage/index.md) 允许普通 Android 应用注册自己的 SMB/NFS 用户态后端。
-- [QYAirPlay2](../QYAirPlay2/index.md) 提供局域网 AirPlay 音频接收、播放控制和切换音源时的输出释放回调。
+- [QYAirPlay2](../QYAirPlay2/index.md) 提供局域网 AirPlay 音频接收、播放控制、双向音量同步和切换音源时的输出释放回调。
 - [QYMultiroom](../QYMultiroom/index.md) 提供设备间同步收听、共享分组及播放器接入。
 - [Roon](../Roon/index.md) 提供 Roon 音频接收、分组播放和宿主音源切换接口。
 - [ScreenMirror](../ScreenMirror/index.md) 支持在扩展屏会话中指定客户端视图宽高比。

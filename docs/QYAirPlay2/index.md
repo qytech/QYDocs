@@ -2,7 +2,7 @@
 
 QYAirPlay2 为 Android 设备提供局域网 AirPlay 音频接收与播放、歌曲信息与封面，以及对手机的播放控制。接入入口为 `com.qytech.airplay.QYAirPlay2`。
 
-> 当前版本为 `0.1.4`，发布于 2026-12-01。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.4/qyairplay2-0.1.4.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.4/qyairplay2-0.1.4.aar.sha256)
+> 当前版本为 `0.1.5`，发布于 2026-12-22。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.5/qyairplay2-0.1.5.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.5/qyairplay2-0.1.5.aar.sha256)
 
 ## 1. 环境与依赖
 
@@ -23,7 +23,7 @@ maven("https://qytech.github.io/maven-releases/") {
 
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:qyairplay2:0.1.4")
+    implementation("io.github.qytech:qyairplay2:0.1.5")
 }
 ```
 
@@ -190,7 +190,9 @@ QYAirPlay2.stopService(context)
 
 前台服务使用默认软件音量模式。由已有播放服务管理生命周期或硬件音量的宿主，直接使用 `start()` / `stop()`。宿主需按目标 Android 版本处理通知权限，并在系统允许的时机启动前台服务。
 
-## 4. 手机音量控制设备音量
+## 4. 双向音量控制
+
+### 手机调节设备音量
 
 默认 `start(context, deviceName, port)` 使用软件音量。设备已有硬件音量控制时，关闭软件音量，并在三参数 `onVolumeChanged` 回调中设置设备音量：
 
@@ -232,6 +234,25 @@ QYAirPlay2.stop()
 
 关闭软件音量后，SDK 不代替宿主调节硬件音量。不要从注册时的初始状态或每次状态更新无条件写硬件；设备音量应跟随有效的 `onVolumeChanged` 事件。原双参数音量回调仍可用于界面显示。
 
+### 设备主动调音后同步到手机
+
+在硬件音量模式下，宿主先调节设备音量。仅当用户操作本机旋钮、按键或界面且硬件已生效时，才将实际档位换算为手机滑块百分比。以下示例假设设备有 `0..200` 档，每档对应 `0.5%`。
+
+```kotlin
+import com.qytech.airplay.QYAirPlay2
+
+fun onLocalVolumeApplied(level: Int, muted: Boolean) {
+    val state = QYAirPlay2.currentState
+    if (!state.isConnected || !state.reverseVolumeReady) return
+    val percent = if (muted) 0f else level.coerceIn(0, 200) / 2f
+    QYAirPlay2.setVolumePercent(percent)
+}
+```
+
+- `setVolumePercent` 接收 `0f..100f`，`0f` 表示静音。第 `121` 档传 `60.5f`。设备已提供百分比时直接传入。
+- 为避免音量回声，宿主应区分本机操作和手机下发的写入。若共用硬件回读监听，保留写入来源直到回读完成。不要从 `onVolumeChanged`、它触发的硬件回读或 `state` 订阅中再次回传。
+- `reverseVolumeReady` 表示当前存在音量控制通道。SDK 优先使用 AirPlay 2 事件通道，缺少该通道时尝试 DACP。请求异步执行，连续调节时只保留排队中的最后一个值。收到应答后仍以手机后续上报的音量为准，失败时查看 `state.lastError`。
+
 ## 5. 播放控制与回调
 
 下列方法按需放入对应按钮操作中：
@@ -253,16 +274,17 @@ QYAirPlay2.stop()
 
 需要传统回调时，实现 `QYAirPlay2Listener` 并调用 `addListener(listener)`。请在主线程注册：首次 `onStateChanged` 在注册调用线程同步执行，后续回调在主线程执行；不再使用时调用 `removeListener(listener)`。
 
-播放、暂停、切歌、进度和音量控制的支持程度取决于手机系统与音乐 App。`reverseVolumeReady` 仅表示音量控制可用，不代表其他操作均受支持。
+手机暂停时若只停止音频流并保留 AirPlay 2 会话，设备可通过 `play()` 请求恢复。手机在同一连接重新建流后继续播放。会话结束或断开后需重新连接。播放、暂停、切歌、进度和音量控制的支持程度取决于手机系统与音乐 App。
 
 ## 6. 升级与使用说明
 
-- 从 `0.1.3` 升级时，添加上述仓库并更新依赖版本即可，现有启动和输出交接接口可继续使用。本版改进短时丢包和缓冲耗尽后的播放恢复。
+- 从 `0.1.4` 升级时，将依赖更新至 `0.1.5`，沿用上述 Pages 仓库。使用 AAR 随附的 `libqy_airplay.so`，避免混用旧版原生库。需要同步本机音量时，按第 4 节接入本机调音事件。
+- 从 `0.1.3` 升级时，先添加上述仓库再更新依赖，现有启动和输出交接接口可继续使用。
 - `0.1.3` 新增 `disconnect(complete: (Boolean) -> Unit)`，等待会话和 `AudioTrack` 输出释放后再继续切换其他音源；原有 `disconnect()` 与 `start()` 用法不变。
 - `0.1.1` 改善首次播放、切歌、重连及播放恢复；网络抖动时可能短暂停顿并恢复，实际响应取决于发送端、网络与设备。
 - 从 `0.0.1-snapshot` 升级后，重新编译所有依赖 SDK 的模块。现有 `QYAirPlay2` 常用方法和双参数音量回调可继续使用。
 - 多台手机使用同一设备时，后发起播放的手机会接管当前播放；仅浏览设备不会中断音乐。
 - 关闭功能时停止接收端并移除监听，宿主自行创建的协程也应按其生命周期取消。
-- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.4/qyairplay2-0.1.4-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.4/qyairplay2-0.1.4-sources.jar)
+- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.5/qyairplay2-0.1.5-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.5/qyairplay2-0.1.5-sources.jar)
 
 返回[文档首页](../../README.md)。
