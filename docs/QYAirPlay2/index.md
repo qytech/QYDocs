@@ -2,7 +2,7 @@
 
 QYAirPlay2 为 Android 设备提供局域网 AirPlay 音频接收与播放、歌曲信息与封面，以及对手机的播放控制。接入入口为 `com.qytech.airplay.QYAirPlay2`。
 
-> 当前版本为 `0.1.6`，发布于 2026-12-22。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.6/qyairplay2-0.1.6.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.6/qyairplay2-0.1.6.aar.sha256)
+> 当前版本为 `0.1.8`，发布于 2026-12-24。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.8/qyairplay2-0.1.8.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.8/qyairplay2-0.1.8.aar.sha256)
 
 ## 1. 环境与依赖
 
@@ -23,7 +23,7 @@ maven("https://qytech.github.io/maven-releases/") {
 
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:qyairplay2:0.1.6")
+    implementation("io.github.qytech:qyairplay2:0.1.8")
 }
 ```
 
@@ -274,11 +274,15 @@ fun onLocalVolumeApplied(level: Int, muted: Boolean) {
 
 需要传统回调时，实现 `QYAirPlay2Listener` 并调用 `addListener(listener)`。请在主线程注册：首次 `onStateChanged` 在注册调用线程同步执行，后续回调在主线程执行；不再使用时调用 `removeListener(listener)`。
 
+暂停时调用 `next()` 或 `previous()` 后，请继续观察 `QYAirPlay2.state` 或监听 `onTrackChanged`。只有手机实际发送了新曲目信息，SDK 才能更新歌名、歌手和专辑。如果音乐 App 在恢复播放后才发送这些信息，接收端也会在那时更新。
+
 手机暂停时若只停止音频流并保留 AirPlay 2 会话，设备可通过 `play()` 请求恢复。手机在同一连接重新建流后继续播放。会话结束或断开后需重新连接。播放、暂停、切歌、进度和音量控制的支持程度取决于手机系统与音乐 App。
 
 ## 6. 升级与使用说明
 
-- 从 `0.1.5` 升级至 `0.1.6` 无需修改调用代码。使用 AAR 随附的 `libqy_airplay.so`，避免混用旧版原生库。发布版 SDK 的 `QYAirPlayNetwork` 仅输出告警和错误，宿主开启 Debug 也不会启用协议明细。
+- 从 `0.1.7` 升级至 `0.1.8` 无需修改调用代码。使用 AAR 随附的 `libqy_airplay.so`，避免混用旧版原生库。本版修复暂停切歌时的曲目信息丢失问题，并改进实时音频恢复播放和迟到音频包处理。
+- 从 `0.1.6` 升级至 `0.1.7` 无需修改调用代码。`0.1.7` 修复 AirPlay 2 实时音频（`stream_type=96`）满窗丢包无声死锁、暂停切歌旧歌片段残留与满窗部分过期级联跳帧，并优化弱网多空洞重传退避。
+- 从 `0.1.5` 升级至 `0.1.6` 无需修改调用代码。发布版 SDK 的 `QYAirPlayNetwork` 仅输出告警和错误，宿主开启 Debug 也不会启用协议明细。
 - 从 `0.1.4` 升级时，沿用上述 Pages 仓库。需要同步本机音量时，按第 4 节接入本机调音事件。
 - 从 `0.1.3` 升级时，先添加上述仓库再更新依赖，现有启动和输出交接接口可继续使用。
 - `0.1.3` 新增 `disconnect(complete: (Boolean) -> Unit)`，等待会话和 `AudioTrack` 输出释放后再继续切换其他音源；原有 `disconnect()` 与 `start()` 用法不变。
@@ -286,6 +290,6 @@ fun onLocalVolumeApplied(level: Int, muted: Boolean) {
 - 从 `0.0.1-snapshot` 升级后，重新编译所有依赖 SDK 的模块。现有 `QYAirPlay2` 常用方法和双参数音量回调可继续使用。
 - 多台手机使用同一设备时，后发起播放的手机会接管当前播放；仅浏览设备不会中断音乐。
 - 关闭功能时停止接收端并移除监听，宿主自行创建的协程也应按其生命周期取消。
-- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.6/qyairplay2-0.1.6-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.6/qyairplay2-0.1.6-sources.jar)
+- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.8/qyairplay2-0.1.8-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.8/qyairplay2-0.1.8-sources.jar)
 
 返回[文档首页](../../README.md)。
