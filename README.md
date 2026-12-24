@@ -44,7 +44,7 @@ dependencies {
     implementation("io.github.qytech:audioplayer:1.2.14")
     implementation("io.github.qytech:cdrom:0.2.12")
     implementation("io.github.qytech:networkstorage:0.1.12")
-    implementation("io.github.qytech:qyairplay2:0.1.8")
+    implementation("io.github.qytech:qyairplay2:0.1.9")
     implementation("io.github.qytech:qymultiroom:0.0.7")
     implementation("io.github.qytech:roon:0.1.11")
     implementation("io.github.qytech:screenmirror:0.1.2")
@@ -156,10 +156,10 @@ Android 局域网 AirPlay 音频接收 SDK，入口为 `com.qytech.airplay.QYAir
 - 可使用软件音量，或接入设备已有的硬件音量控制
 - 支持主动断开当前手机，以及在开始播放前由宿主确认音频输出已准备好
 - Android API 29+，当前仅提供 `arm64-v8a`；设备需配置 UDP 319/320
-- 当前版本 `0.1.8`。详见[接入说明](docs/QYAirPlay2/)。
+- 当前版本 `0.1.9`。详见[接入说明](docs/QYAirPlay2/)。
 
 ```kotlin
-implementation("io.github.qytech:qyairplay2:0.1.8")
+implementation("io.github.qytech:qyairplay2:0.1.9")
 ```
 
 ---
