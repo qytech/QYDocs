@@ -2,7 +2,7 @@
 
 QYAirPlay2 为 Android 设备提供局域网 AirPlay 音频接收与播放、歌曲信息与封面，以及对手机的播放控制。接入入口为 `com.qytech.airplay.QYAirPlay2`。
 
-> 当前版本为 `0.1.9`，发布于 2026-12-24。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.9/qyairplay2-0.1.9.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.9/qyairplay2-0.1.9.aar.sha256)
+> 本文对应版本 `0.1.10`（2026-12-24）。[更新日志](CHANGELOG.md) · [下载 AAR](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.10/qyairplay2-0.1.10.aar) · [SHA-256](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.10/qyairplay2-0.1.10.aar.sha256)
 
 ## 1. 环境与依赖
 
@@ -23,7 +23,7 @@ maven("https://qytech.github.io/maven-releases/") {
 
 ```kotlin
 dependencies {
-    implementation("io.github.qytech:qyairplay2:0.1.9")
+    implementation("io.github.qytech:qyairplay2:0.1.10")
 }
 ```
 
@@ -284,8 +284,19 @@ fun onLocalVolumeApplied(level: Int, muted: Boolean) {
 
 手机暂停时若只停止音频流并保留 AirPlay 2 会话，设备可通过 `play()` 请求恢复。手机在同一连接重新建流后继续播放。会话结束或断开后需重新连接。播放、暂停、切歌、进度和音量控制的支持程度取决于手机系统与音乐 App。
 
+### 从 iPhone 首次投送
+
+在 Spotify 等音乐 App 内选择 AirPlay 接收设备后，iOS 可能先建立单设备连接，再切换到音乐播放路由。从 iOS 控制中心选择同一台设备时，手机可能直接建立音乐播放连接。实际行为取决于 iOS 版本、音乐 App 和当前播放状态。
+
+对于符合条件且已认证的单设备连接，SDK 会短暂预留音频和控制端口。预留期间不会播放音频或接管现有输出。手机显示已选中设备时，音频可能还未开始播放。
+
+如果切换输出前手机正在播放，SDK 会检查播放状态、进度和音频包是否仍在推进。满足条件时，SDK 可能向手机请求暂停并恢复一次，帮助完成切换。此时手机上的播放按钮可能短暂变化，切换期间可能跳过几秒内容。若手机未及时确认暂停，SDK 不再请求恢复。若 SDK 在发送恢复指令前收到用户暂停、停止或切换内容的操作，会取消这次恢复。宿主应根据 `state.playbackStatus` 更新按钮，避免在收到暂停回调后自动调用 `play()`。
+
+如果等待几秒后仍未起播，请打开 iOS 控制中心，轻点“正在播放”卡片中的隔空播放按钮，先切回 iPhone，再重新选择接收设备。需要继续播放时，在音乐 App 中轻点播放。
+
 ## 6. 升级与使用说明
 
+- 从 `0.1.9` 升级至 `0.1.10` 无需修改调用代码。请使用 AAR 随附的 `libqy_airplay.so`。首次投送和手动重选设备的方法见第 5 节。
 - 从 `0.1.8` 升级至 `0.1.9` 无需修改调用代码。使用 AAR 随附的 `libqy_airplay.so`，避免混用旧版原生库。暂停状态、控制超时与音频中断后的处理见第 5 节。
 - 从 `0.1.7` 升级至 `0.1.8` 无需修改调用代码。`0.1.8` 修复暂停切歌时的曲目信息丢失问题，并改进实时音频恢复播放和迟到音频包处理。
 - 从 `0.1.6` 升级至 `0.1.7` 无需修改调用代码。`0.1.7` 修复 AirPlay 2 实时音频（`stream_type=96`）满窗丢包无声死锁、暂停切歌旧歌片段残留与满窗部分过期级联跳帧，并优化弱网多空洞重传退避。
@@ -297,6 +308,6 @@ fun onLocalVolumeApplied(level: Int, muted: Boolean) {
 - 从 `0.0.1-snapshot` 升级后，重新编译所有依赖 SDK 的模块。现有 `QYAirPlay2` 常用方法和双参数音量回调可继续使用。
 - 多台手机使用同一设备时，后发起播放的手机会接管当前播放；仅浏览设备不会中断音乐。
 - 关闭功能时停止接收端并移除监听，宿主自行创建的协程也应按其生命周期取消。
-- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.9/qyairplay2-0.1.9-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.9/qyairplay2-0.1.9-sources.jar)
+- API 文档解压后打开 `index.html` 即可查看。对应源码 JAR 包含本版 arm64 动态库的 Native 源码、许可证和重建说明。[API 文档](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.10/qyairplay2-0.1.10-javadoc.jar) · [对应源码](https://qytech.github.io/maven-releases/io/github/qytech/qyairplay2/0.1.10/qyairplay2-0.1.10-sources.jar)
 
 返回[文档首页](../../README.md)。
