@@ -8,7 +8,7 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 
 | 模块 | 说明 | 最后更新 |
 |------|------|------|
-| [HiFiPlayer SDK 接入](docs/HiFiPlayer/) | 18 个公开 SDK 的 Maven Central 与 QYTech Pages 坐标及仓库配置 | 2026-12-24 |
+| [HiFiPlayer SDK 接入](docs/HiFiPlayer/) | 18 个公开 SDK 的 Maven Central 与 QYTech Pages 坐标及仓库配置 | 2026-12-25 |
 | [AudioPlayer](docs/AudioPlayer/) | 音频播放、USB Native DSD64、HDMI ARC 输入与多声道透传 | 2026-12-21 |
 | <a href="docs/QYDlna/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qydlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [QYDlna](docs/QYDlna/) · [Changelog](docs/QYDlna/CHANGELOG.md) | Android 局域网 DLNA/UPnP 接收，支持 DMR、DMS、QPlay、OpenHome 队列及播放前输出交接 | 2026-12-09 |
 | <a href="docs/DLNA/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/dlna.svg" alt="Maven Central" style="vertical-align: middle;"></a> [DLNA/QPlay（Deprecated）](docs/DLNA/) | 旧版 DLNA/QPlay 媒体渲染器（0.2.10 移除 `core` 依赖，新项目请使用 QYDlna） | 2026-11-21 |
@@ -21,7 +21,7 @@ QYTech Android Framework 公共底座相关 SDK 的文档与更新日志。
 | [NetworkStorage](docs/NetworkStorage/) | SMB/NFS 发现、连接、卸载协调和普通 Android 应用的用户态后端 | 2026-11-21 |
 | <a href="docs/Qobuz/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qobuz-connect.svg" alt="Maven Central" style="vertical-align: middle;"></a> [Qobuz](docs/Qobuz/) · [Changelog](docs/Qobuz/CHANGELOG.md) | Qobuz Connect 设备发现、播放控制与硬件音量同步 | 2026-12-21 |
 | [Roon](docs/Roon/) | Roon RAAT 协议支持，提供 PCM/DSD 输出、MQA 核心解码、音源交接与双网恢复 | 2026-12-18 |
-| [QYMultiroom](docs/QYMultiroom/) · [Changelog](docs/QYMultiroom/CHANGELOG.md) | 局域网多房间共享与同步收听 SDK，通过 `MultiRoomFactory` 提供设备、控制和音源入口 | 2026-12-09 |
+| [QYMultiroom](docs/QYMultiroom/) · [Changelog](docs/QYMultiroom/CHANGELOG.md) | 局域网多房间共享与同步收听 SDK，通过 `MultiRoomFactory` 提供设备、控制和音源入口 | 2026-12-25 |
 | [ScreenMirror](docs/ScreenMirror/) · [Changelog](docs/ScreenMirror/CHANGELOG.md) | 设备端投屏、客户端宽高比和触摸注入 | 2026-11-23 |
 | <a href="docs/SerialPort/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/serialport.svg" alt="Maven Central" style="vertical-align: middle;"></a> [SerialPort](docs/SerialPort/) | Android 串口访问与硬件设备通信 | 2026-11-21 |
 | <a href="docs/AudioProbe/"><img src="https://img.shields.io/maven-central/v/io.github.qytech/qyaudioprobe.svg" alt="Maven Central" style="vertical-align: middle;"></a> <img src="https://img.shields.io/badge/★_推荐-Recommended-success?style=flat-square" alt="推荐" style="vertical-align: middle;"> [AudioProbe](docs/AudioProbe/) · [Changelog](docs/AudioProbe/CHANGELOG.md) | 高性能音频格式嗅探与元数据提取，支持 DSD、SACD、CUE 智能分轨、HTTP Range 局部嗅探与标签乱码修复 | 2026-09-22 |
@@ -45,7 +45,7 @@ dependencies {
     implementation("io.github.qytech:cdrom:0.2.12")
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.10")
-    implementation("io.github.qytech:qymultiroom:0.0.7")
+    implementation("io.github.qytech:qymultiroom:0.0.8")
     implementation("io.github.qytech:roon:0.1.11")
     implementation("io.github.qytech:screenmirror:0.1.2")
 }
@@ -285,10 +285,10 @@ implementation("io.github.qytech:roon:0.1.11")
 
 Android 多房间音频 SDK（API 29+，`arm64-v8a`）。宿主通过 `MultiRoomFactory` 创建运行时，使用设备、控制和音源三个公开入口。
 
-- 当前版本 `0.0.7` 同步专辑名与封面 URL，并修复主机切换时的输出路由恢复。详见[接入说明](docs/QYMultiroom/)。
+- 当前版本 `0.0.8`。详见[接入说明](docs/QYMultiroom/)。
 
 ```kotlin
-implementation("io.github.qytech:qymultiroom:0.0.7")
+implementation("io.github.qytech:qymultiroom:0.0.8")
 ```
 
 ---
@@ -373,4 +373,4 @@ implementation("io.github.qytech:qymusicindex:0.0.1-snapshot")
 
 ---
 
-> 仓库最后更新：2026-12-24
+> 仓库最后更新：2026-12-25

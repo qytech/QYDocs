@@ -29,7 +29,7 @@ dependencies {
     implementation("io.github.qytech:cdrom:0.2.12")
     implementation("io.github.qytech:networkstorage:0.1.12")
     implementation("io.github.qytech:qyairplay2:0.1.10")
-    implementation("io.github.qytech:qymultiroom:0.0.7")
+    implementation("io.github.qytech:qymultiroom:0.0.8")
     implementation("io.github.qytech:roon:0.1.11")
     implementation("io.github.qytech:screenmirror:0.1.2")
 }
